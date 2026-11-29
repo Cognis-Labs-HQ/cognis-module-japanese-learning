@@ -35,3 +35,4 @@ Info、使用例、技術情報を、マニフェストで宣言する完全な�
 - [a669644](https://github.com/Cognis-Labs-HQ/cognis-module-japanese-learning/commit/a6696446ec4732b382fd27a48053694928f2e82c)
 - [3fb6bf3](https://github.com/Cognis-Labs-HQ/cognis-module-japanese-learning/commit/3fb6bf37fda6980dd00603aa5d0e3ac79eb76327)
 - [694c169](https://github.com/Cognis-Labs-HQ/cognis-module-japanese-learning/commit/694c1696faf368bd43c6feec100efd9f0782d0ed)
+- [bc168bd](https://github.com/Cognis-Labs-HQ/cognis-module-japanese-learning/commit/bc168bd226cfd942c5083985cc41f664ef193efe)
