@@ -34,6 +34,10 @@ Jisho supplies Japanese word and Kanji enrichment through module-owned request v
 
 The language guide requires explicit enrollment and registers through `study:libraryTutorials`. The host controls targets and editor lifetimes. Discovery does not navigate; explicit launch may enter language content. Completion is persisted by the host for the account and stable tutorial ID; Back, Restart and provider removal release owned surfaces without submitting cards.
 
+### Reading relationships
+
+Kanji reach atomic Kana through complete reading records, never by direct Kana references. Inverse usage therefore shows the immediate reading before the Kanji, for example `あ` → `あめ` → `雨`. This preserves the reading’s identity and avoids treating every Kanji containing a sound as a direct user of that single Kana.
+
 ## Security
 
 Library permissions remain authoritative even when the content pack is privileged. Queries and media must resolve within the declared provider scope. Dictionary attribution and source licenses remain attached to results; incomplete readings or meanings remain unknown rather than invented. Logs contain safe event metadata, never provider credentials, full payloads or private study content.
@@ -49,6 +53,4 @@ Implementation and data sources below define the supported runtime contract. The
 - [data/audio/recordings.json](https://github.com/Cognis-Labs-HQ/cognis-module-japanese-learning/blob/HEAD/data/audio/recordings.json)
 - [data/reference/manifest.json](https://github.com/Cognis-Labs-HQ/cognis-module-japanese-learning/blob/HEAD/data/reference/manifest.json)
 
-### Naming validation
-
-`npm test` checks binding names with the local syntax-tree detector, including bootstrap, scripts, tests and fixtures. Parsing errors fail validation. The detector regression fixtures cover declarations, parameters, private members, TypeScript assertions and legitimate type-only names. See the [host naming standard](https://github.com/Cognis-Labs-HQ/Cognis/blob/HEAD/src/docs/standard/TECHNICAL.en.md#binding-names) for the shared policy. Conventional vocabulary such as `args`, `db` and LDAP `dn` is accepted as standalone names. Composite identifiers, including upstream types and methods, use expanded words such as `DatabaseExecutor`, `createDatabaseExecutor` and `baseDistinguishedName`; owned APIs use one canonical name across declarations, exports and callers. Naming-only export aliases fail validation. Measurement-unit tokens (`ms`, `sec`, `px`, `rad`, `deg`) stay abbreviated within composites, such as `INVITE_EXPIRY_MS` and `widthPx`; other composite abbreviations still expand.
+- [Host module and documentation standards](https://github.com/Cognis-Labs-HQ/Cognis/blob/HEAD/src/docs/standard/TECHNICAL.en.md)

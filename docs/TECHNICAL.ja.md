@@ -34,6 +34,10 @@ Jisho はモジュールが検証した要求で日本語の単語と漢字を�
 
 言語ガイドには明示的な学習登録が必要で、`study:libraryTutorials` を通じて登録します。対象と編集画面の寿命はホストが所有します。検出だけでは移動せず、明示的な開始で教材を開けます。ホストはアカウントと固定のガイド ID に対して完了を保存します。戻る、再開始、プロバイダー削除ではカードを送信せず、担当する画面を解放します。
 
+### 読みの関係
+
+漢字は完全な読みのレコードを経由して単独のかなへつながり、直接のかな参照は持ちません。逆方向の使用関係は `あ` → `あめ` → `雨` のように、まず直接の読み、その後に漢字を表示します。読みのIDを維持し、同じ音を含むすべての漢字をその一文字の直接の使用先として扱わないためです。
+
 ## セキュリティ
 
 パックが特権を持つ場合も Library の権限確認は有効です。検索とメディアは宣言された範囲内で解決します。辞書の出典とライセンスを結果に保持し、読みや意味が不明なら作り出しません。ログには安全なイベント情報だけを記録し、資格情報、完全な応答、私的な学習内容を含めません。
@@ -49,6 +53,4 @@ Jisho はモジュールが検証した要求で日本語の単語と漢字を�
 - [data/audio/recordings.json](https://github.com/Cognis-Labs-HQ/cognis-module-japanese-learning/blob/HEAD/data/audio/recordings.json)
 - [data/reference/manifest.json](https://github.com/Cognis-Labs-HQ/cognis-module-japanese-learning/blob/HEAD/data/reference/manifest.json)
 
-### 名前の検証
-
-`npm test` はローカルの構文木検出器で、bootstrap、スクリプト、テスト、フィクスチャを含むバインディング名を検証します。構文解析エラーがある場合、検証は失敗します。回帰検証用フィクスチャは、宣言、引数、プライベートメンバー、TypeScript の型アサーション、有効な型専用名を検証します。共通方針は[ホストの命名標準](https://github.com/Cognis-Labs-HQ/Cognis/blob/HEAD/src/docs/standard/TECHNICAL.ja.md#バインディング名)を参照してください。 `args`、`db`、LDAP の `dn` などの一般用語は独立した名前に使用できます。上流の型やメソッドを含む複合名では `DatabaseExecutor`、`createDatabaseExecutor`、`baseDistinguishedName` などと省略語を展開し、所有する API の宣言、エクスポート、呼び出し元は同じ正規名に統一します。名前を変えるだけのエクスポート別名は検証に失敗します。 測定単位（`ms`、`sec`、`px`、`rad`、`deg`）は `INVITE_EXPIRY_MS` や `widthPx` などの複合名でも短縮形を維持し、他の複合省略語は引き続き展開します。
+- [ホストのモジュール・文書標準](https://github.com/Cognis-Labs-HQ/Cognis/blob/HEAD/src/docs/standard/TECHNICAL.ja.md)

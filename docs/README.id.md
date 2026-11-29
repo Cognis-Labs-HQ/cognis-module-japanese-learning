@@ -4,7 +4,10 @@ Pelajari Kana, Kanji, kosakata, dan kalimat bahasa Jepang di Cognis Study.
 
 ## Yang Dapat Anda Lakukan
 
-Jelajahi tulisan dan kosakata tertaut, lihat bacaan lengkap, berlatih menggambar serta dek awal, dan dengarkan rekaman yang tersedia.
+- Jelajahi Kana, Kanji, makna, kosakata, partikel, dan kalimat.
+- Ikuti bacaan Kanji lengkap menuju Kana, bukan menganggap satu bunyi sebagai seluruh bacaan.
+- Latih pola guratan yang tersedia dan dengarkan rekaman bacaan pilihan.
+- Gunakan dek awal seperti Dasar Hiragana dan Dasar Katakana, atau cari kata melalui Jisho.
 
 ## Sebelum Memulai
 

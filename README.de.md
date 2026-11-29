@@ -4,7 +4,10 @@ Lernen Sie japanische Kana, Kanji, Wörter und Sätze in Cognis Study.
 
 ## Möglichkeiten
 
-Erkunden Sie verknüpfte Schrift und Wörter, vollständige Lesungen, Schreibübungen und Startdecks sowie verfügbare Aufnahmen.
+- Kana, Kanji, Bedeutungen, Wortschatz, Partikeln und Sätze erkunden.
+- Vollständigen Kanji-Lesungen zu ihren Kana folgen, statt einen einzelnen Laut als ganze Lesung zu behandeln.
+- Verfügbare Strichmuster üben und Aufnahmen der gewählten Lesung hören.
+- Einstiegsdecks wie Hiragana-Grundlagen und Katakana-Grundlagen verwenden oder Wörter mit Jisho suchen.
 
 ## Vor dem Start
 

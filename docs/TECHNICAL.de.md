@@ -34,6 +34,10 @@ Jisho ergänzt japanische Wörter und Kanji über moduleigene Anfrageprüfung. A
 
 Die Sprachanleitung benötigt ausdrückliche Lernsprachenauswahl und registriert sich über `study:libraryTutorials`. Der Host besitzt Ziele und Editorlebenszyklen. Erkennung navigiert nicht; ausdrücklicher Start darf Inhalte öffnen. Der Host speichert Abschlüsse je Konto und stabiler Anleitungs-ID. Zurück, Neustart und Anbieterentfernung geben Flächen ohne automatisches Kartenspeichern frei.
 
+### Lesungsbeziehungen
+
+Kanji erreichen atomare Kana über vollständige Lesungsdatensätze, nicht durch direkte Kana-Verweise. Die inverse Nutzung zeigt daher zuerst die unmittelbare Lesung und dann das Kanji, etwa `あ` → `あめ` → `雨`. So bleibt die Lesungsidentität erhalten, statt jedes Kanji mit einem Laut als direkten Nutzer des einzelnen Kana darzustellen.
+
 ## Sicherheit
 
 Bibliotheksrechte bleiben auch bei privilegierten Sprachpaketen verbindlich. Abfragen und Medien müssen im deklarierten Anbieterbereich bleiben. Wörterbuchquellen und Lizenzen bleiben an Ergebnissen; unvollständige Lesungen oder Bedeutungen werden nicht erfunden. Protokolle enthalten sichere Ereignismetadaten statt Zugangsdaten, vollständiger Nutzlasten oder privater Lerninhalte.
@@ -49,6 +53,4 @@ Die folgenden Implementierungs- und Datenquellen definieren den unterstützten V
 - [data/audio/recordings.json](https://github.com/Cognis-Labs-HQ/cognis-module-japanese-learning/blob/HEAD/data/audio/recordings.json)
 - [data/reference/manifest.json](https://github.com/Cognis-Labs-HQ/cognis-module-japanese-learning/blob/HEAD/data/reference/manifest.json)
 
-### Namensprüfung
-
-`npm test` prüft Bindungsnamen mit dem lokalen Syntaxbaumdetektor einschließlich Bootstrap, Skripten, Tests und Testdaten. Syntaxfehler lassen die Prüfung fehlschlagen. Die Regressionstestfälle decken Deklarationen, Parameter, private Mitglieder, TypeScript-Typzusicherungen und zulässige reine Typnamen ab. Die gemeinsamen Regeln beschreibt der [Namensstandard des Hosts](https://github.com/Cognis-Labs-HQ/Cognis/blob/HEAD/src/docs/standard/TECHNICAL.de.md#bindungsnamen). Übliche Begriffe wie `args`, `db` und LDAP-`dn` sind als eigenständige Namen zulässig. Zusammengesetzte Bezeichner einschließlich übernommener Typen und Methoden schreiben Wörter aus, etwa `DatabaseExecutor`, `createDatabaseExecutor` und `baseDistinguishedName`; eigene APIs verwenden denselben kanonischen Namen in Deklarationen, Exporten und Aufrufern. Reine Umbenennungsaliase für Exporte lassen die Prüfung fehlschlagen. Maßeinheiten (`ms`, `sec`, `px`, `rad`, `deg`) bleiben in zusammengesetzten Namen wie `INVITE_EXPIRY_MS` und `widthPx` abgekürzt; andere Kurzformen werden weiterhin ausgeschrieben.
+- [Host-Standards für Module und Dokumentation](https://github.com/Cognis-Labs-HQ/Cognis/blob/HEAD/src/docs/standard/TECHNICAL.de.md)

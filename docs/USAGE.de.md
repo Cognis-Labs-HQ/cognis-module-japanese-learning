@@ -8,7 +8,15 @@ Aktivieren Sie das japanische Sprachpaket und wählen Sie es in Study. Wörterbu
 
 ## Beispiele
 
-Wählen Sie Japanisch in Study und eine Explore-Schicht. Öffnen Sie eine Karte für ihre Lesungen und verknüpften Einträge oder üben Sie ein Deck in Flashcards.
+1. In den Study-Einstellungen Japanisch einschreiben und anschließend in der Sprachauswahl wählen. Das Öffnen einer Sprach-URL allein ist keine Einschreibung.
+2. Erkunden öffnen und Kana oder Kanji für Schrift sowie Wortschatz und Sätze für zusammenhängende Sprache wählen. Eine Karte öffnen, um Bedeutung, vollständige Lesungen und verknüpfte Einträge zu prüfen.
+3. Bei vorhandener Aufnahme die Aussprache abspielen. Mit Zeichnen angebotene Strichfolgen üben; eine fehlende Aufnahme wird nicht durch eine unpassende Aussprache ersetzt.
+4. Ein exaktes Wort über Jisho in der Study-Navigation suchen. Das Ergebnis vor der Übernahme in den Wortschatzeditor prüfen; die Wörterbuchsuche übersetzt keine ganzen Sätze.
+5. Flashcards öffnen und Hiragana-Grundlagen oder Katakana-Grundlagen wählen. Cognis verwaltet Übungssitzungen, Favoriten und Freigaben.
+
+Nach Abschluss lässt sich der Sprachführer über ? wiederholen. Er kann Details, Zeichnen und eine Erstellung öffnen; neue Karten erfordern weiterhin bewusste Prüfung und Übernahme.
+
+Administratoren können in den Einstellungen dieses Sprachmoduls eine optionale Stimmen-ID speichern. Sie wirkt nur mit konfiguriertem ElevenLabs-Dienst; gebündelte Aufnahmen behalten ihre Originalstimmen. Leeren verwendet wieder die Standardstimme des Syntheseanbieters.
 
 ## Erwartete Ergebnisse
 

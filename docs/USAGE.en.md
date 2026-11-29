@@ -8,25 +8,15 @@ Enable the Japanese language pack and enroll through Study. Dictionary lookup an
 
 ## Examples
 
-Select Japanese in Study and choose an Explore layer. Open a card to follow its authored readings and related entries, or open Flashcards to practise a deck.
+1. In Study settings, enroll in Japanese, then select it in the Study language selector. Opening a language URL alone does not enroll you.
+2. Open Explore and choose Kana or Kanji to study writing, or Vocabulary and Sentences for connected language. Select a card to inspect its meaning, complete readings and related entries.
+3. Use the pronunciation control when a recording is available. Open Draw when offered to practise strokes; a missing recording is not replaced by an unrelated pronunciation.
+4. Search an exact word with Jisho in the Study navigation. Inspect the result before using it in a vocabulary composer; dictionary lookup does not translate whole sentences.
+5. Open Flashcards and choose Hiragana Basics or Katakana Basics to start practice. Cognis manages study sessions, favourites and sharing.
 
-### Usage
+Use ? to replay the language guide after completion. The guide can open card details, drawing and a creation branch, but creating a card remains an explicit action requiring your review.
 
-Enable the Study gateway and Library adapter, then enable this module. Its bootstrap resolves `study:library:provider` from `ctx` and ingests `data/library`. Administrators and learners use the Library adapter's generated Study interface rather than a module-owned route.
-
-Learner layers appear in the Explore side menu at `/study/<ISO language>/<navigationSlug>`. Modules declare the optional unique `navigationSlug` on each layer; its layer ID is used when omitted. Library and Requests keep their existing routes. Only sentence previews truncate long titles and definitions; other layers retain their rendering.
-
-The external module declares the Study gateway as its component dependency. It discovers the Library adapter through the required `study:library:provider` capability rather than treating the adapter UUID as an independently installable component.
-
-### Kanji-to-Kana Usage Dependencies
-
-Kanji must never reference atomic Kana directly. A Kanji reaches Kana only through its complete reading record, so inverse Used By navigation exposes the immediate reading first (`あ` → `あめ` → `雨`) instead of incorrectly listing every Kanji that happens to contain that Kana.
-
-### Use The Guide
-
-Enroll in the language through Study settings. Visit its Explore page for the first-time guide, or choose the language guide from ? on the Study overview. That deliberate choice opens the language contents. Starting from Explore preserves the current layer. Completed guides only replay through ?.
-
-Open the highlighted card to inspect its details, and choose Draw when available to try writing and its tools. Next skips branches you leave unopened. The creation branch opens the card-type chooser and editor; it may switch to a layer where cards can be created. No card is submitted automatically. Back, Restart and completion close tutorial surfaces while retaining normal discard confirmation.
+Administrators can optionally save a voice ID in this language module's Settings. It selects a voice only when the separate ElevenLabs service is configured; bundled recordings keep their original voices. Clearing the override returns to the synthesis provider's default.
 
 ## Expected Results
 
