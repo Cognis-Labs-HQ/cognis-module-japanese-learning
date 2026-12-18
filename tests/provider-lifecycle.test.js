@@ -80,15 +80,13 @@ test("enable-disable-enable releases every live language contribution while reta
             games.map((game) => game.id),
             ["hiragana", "katakana", "word-readings"],
         );
-        assert.deepEqual(
-            games.map((game) => game.pairs.length),
-            [46, 46, 22],
-        );
         assert.equal(new Map(games[0].pairs).get("し"), "shi");
         assert.equal(new Map(games[1].pairs).get("シ"), "shi");
         assert.equal(new Map(games[2].pairs).get("電車"), "でんしゃ");
         for (const game of games) {
             assert.ok(game.modes.length);
+            assert.ok(game.pairs.length >= 2 && game.pairs.length <= 1000);
+            assert.equal(Object.hasOwn(game, "source"), false);
             assert.equal(new Set(game.modes).size, game.modes.length);
             assert.deepEqual(Object.keys(game.title).sort(), [
                 "de",

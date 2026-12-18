@@ -8,7 +8,7 @@ The Japanese pack contributes language content, dictionary enrichment, writing p
 
 Administrator-only `GET`, `PUT` and `DELETE /api/v1/modules/study-language-ja/config` execute the module’s read, save and clear flows. PUT accepts `voiceId` as a string: empty clears the override; nonempty values contain 1–128 letters, digits, underscores or hyphens. The request body is limited to 2048 bytes. The module declares no disabled API entrypoint.
 
-Bootstrap publishes `study-language-ja:gamePack` through `system:contracts` for the optional Games catalog and global search. The selection in `data/games.json` maps visible Library IDs to their labels and first readings.
+Bootstrap publishes `study-language-ja:gamePack` through `system:contracts` for the optional Games catalog and global search. In `data/games.json`, set `source.layer` to `characters` and `source.starterDeck` to a key from `data/starter-decks.json` to follow that deck in order. For vocabulary, `words` with `source.script` set to `Han` selects visible words containing kanji. The first reading supplies the answer. Tiles require 2–32 UTF-16 units. Ambiguous prompts and readings are excluded.
 
 ## Configuration
 

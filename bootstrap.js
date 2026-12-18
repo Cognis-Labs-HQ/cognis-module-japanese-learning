@@ -203,7 +203,13 @@ export async function bootstrapModule(ctx) {
             members: { games: "object" },
             description: "Japanese practice games",
         });
-        ctx.contributePublicCapability(gameContract, await readGamePack());
+        ctx.contributePublicCapability(
+            gameContract,
+            await readGamePack(
+                path.join(libraryRoot, "content"),
+                LANGUAGE.starterDecks,
+            ),
+        );
         ctx.flow.extend(
             "bootstrap-platform",
             "register-flows",

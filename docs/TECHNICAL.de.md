@@ -8,7 +8,7 @@ Das Japanisch-Paket stellt Sprachinhalte, Wörterbuchergänzungen, Schreibmuster
 
 Die administratorgeschützten Routen `GET`, `PUT` und `DELETE /api/v1/modules/study-language-ja/config` führen die Lese-, Speicher- und Löschabläufe des Moduls aus. PUT akzeptiert `voiceId` als Zeichenfolge: leer entfernt die Vorgabe, nichtleere Werte enthalten 1–128 Buchstaben, Ziffern, Unterstriche oder Bindestriche. Der Anfragekörper ist auf 2048 Byte begrenzt. Das Modul deklariert keinen deaktivierten API-Einstiegspunkt.
 
-Beim Start veröffentlicht das Modul `study-language-ja:gamePack` über `system:contracts` für die optionale Spielübersicht und die globale Suche. Die Auswahl in `data/games.json` ordnet sichtbaren Bibliotheks-IDs ihre Beschriftung und erste Lesung zu.
+Beim Start veröffentlicht das Modul `study-language-ja:gamePack` über `system:contracts` für die optionale Spielübersicht und die globale Suche. Setze in `data/games.json` für `source.layer` den Wert `characters` und für `source.starterDeck` einen Schlüssel aus `data/starter-decks.json`. Die Reihenfolge folgt dem Startdeck. Für Vokabeln wählt `words` mit `source.script` auf `Han` sichtbare Wörter mit Kanji. Die erste Lesung liefert die Antwort. Für die Buchstabenwerkstatt sind 2–32 UTF-16-Einheiten nötig. Mehrdeutige Aufgaben und Lesungen entfallen.
 
 ## Konfiguration
 

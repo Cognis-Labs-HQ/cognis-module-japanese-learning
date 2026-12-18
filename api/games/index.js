@@ -1,39 +1,56 @@
-import { readdir, readFile } from "node:fs/promises";
+import { readContentLayers } from "../reuse/content.js";
 import selection from "../../data/games.json" with { type: "json" };
 
-async function readLayer(layer) {
-    if (!["characters", "words"].includes(layer))
-        throw new Error("Unknown game layer");
-    const root = new URL(
-        "../../data/library/content/" + layer + "/",
-        import.meta.url,
-    );
-    const readings = new Map();
-    for (const file of await readdir(root)) {
-        if (!file.endsWith(".json")) continue;
-        const records = JSON.parse(await readFile(new URL(file, root), "utf8"));
-        for (const record of records) {
-            if (record.hidden) continue;
-            const reading = record.fields.pronunciation?.[0];
-            if (reading) readings.set(record.id, [record.label, reading]);
-        }
+export function readingPairs(records, source, starterDecks) {
+    let candidates;
+    if (source.starterDeck) {
+        const deck = starterDecks.find(
+            (entry) => entry.key === source.starterDeck,
+        );
+        if (!deck) throw new Error("unknown_game_deck");
+        const entries = new Map(records.map((record) => [record.id, record]));
+        candidates = deck.sourceRecordIds.map((id) => entries.get(id));
+    } else if (source.script === "Han") {
+        candidates = records.filter((record) =>
+            /\p{Script=Han}/u.test(record.label),
+        );
+    } else throw new Error("unknown_game_source");
+
+    // Exclude ambiguous prompts and homophones from one-to-one games.
+    const prompts = new Map();
+    const answers = new Map();
+    const pairs = [];
+    for (const record of candidates) {
+        if (!record || record.hidden) continue;
+        const reading = record.fields?.pronunciation?.[0];
+        if (typeof reading !== "string" || !reading.trim()) continue;
+        const prompt = record.label.trim().normalize();
+        const answer = reading.trim().normalize();
+        if (
+            source.script === "Han" &&
+            (answer.length < 2 || answer.length > 32)
+        )
+            continue;
+        prompts.set(prompt, (prompts.get(prompt) ?? 0) + 1);
+        answers.set(answer, (answers.get(answer) ?? 0) + 1);
+        pairs.push([prompt, answer]);
     }
-    return readings;
+    return pairs.filter(
+        ([prompt, answer]) =>
+            prompts.get(prompt) === 1 && answers.get(answer) === 1,
+    );
 }
 
-// Resolve the published reading once per activation and share it across modes.
-export async function readGamePack() {
-    const layers = new Map();
-    const games = [];
-    for (const { layer, records, ...game } of selection.games) {
-        if (!layers.has(layer)) layers.set(layer, await readLayer(layer));
-        const readings = layers.get(layer);
-        const pairs = records.map((id) => {
-            const pair = readings.get(id);
-            if (!pair) throw new Error("Missing game reading for " + id);
-            return pair;
-        });
-        games.push({ ...game, pairs });
-    }
+export async function readGamePack(contentRoot, starterDecks) {
+    const layers = await readContentLayers(contentRoot, [
+        "characters",
+        "words",
+    ]);
+    const games = selection.games.map(({ source, ...game }) => {
+        const records = layers.get(source.layer);
+        if (!records) throw new Error("unknown_game_layer");
+        const pairs = readingPairs(records, source, starterDecks);
+        return { ...game, pairs };
+    });
     return { games };
 }

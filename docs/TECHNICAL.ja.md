@@ -8,7 +8,7 @@
 
 管理者用の `GET`、`PUT`、`DELETE /api/v1/modules/study-language-ja/config` は、モジュールの読み取り・保存・削除フローを実行します。PUT の `voiceId` は文字列で、空なら上書き設定を解除し、値があれば英数字・アンダースコア・ハイフンの1〜128文字とします。リクエスト本文は2048バイトまでです。無効状態用の API 入口は宣言していません。
 
-起動時に `system:contracts` を通じて `study-language-ja:gamePack` を公開します。ゲームを有効にすると一覧と全体検索に表示されます。 `data/games.json` で指定したライブラリの公開項目のラベルと最初の読みを組にします。
+起動時に `system:contracts` を通じて `study-language-ja:gamePack` を公開します。ゲームを有効にすると一覧と全体検索に表示されます。`data/games.json` の `source.layer` を `characters` にし、`source.starterDeck` に `data/starter-decks.json` のキーを指定すると、そのデッキの順序で出題します。`words` で `source.script` を `Han` にすると、漢字を含む表示対象の単語から最初の読みを取得します。文字工房の答えは UTF-16 で 2～32 単位です。同じ表記や読みが重複する場合は除外します。
 
 ## 設定
 
