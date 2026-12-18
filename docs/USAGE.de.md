@@ -18,6 +18,8 @@ Nach Abschluss lässt sich der Sprachführer über ? wiederholen. Er kann Detail
 
 Administratoren können in den Einstellungen dieses Sprachmoduls eine optionale Stimmen-ID speichern. Sie wirkt nur mit konfiguriertem ElevenLabs-Dienst; gebündelte Aufnahmen behalten ihre Originalstimmen. Leeren verwendet wieder die Standardstimme des Syntheseanbieters.
 
+Öffne bei aktivierten Spielen /games und suche nach **Von Kanji zu Kana**. Wähle die Buchstabenwerkstatt und spiele allein. Lege für 電車 die Zeichen でんしゃ.
+
 ## Erwartete Ergebnisse
 
 Karten behalten verfasste Bedeutungen und vollständige Lesungsverknüpfungen. Zeichnung und Audio passen zum Inhalt; Cognis löst erzeugte Transformationen auf.

@@ -18,6 +18,8 @@ Use ? to replay the language guide after completion. The guide can open card det
 
 Administrators can optionally save a voice ID in this language module's Settings. It selects a voice only when the separate ElevenLabs service is configured; bundled recordings keep their original voices. Clearing the override returns to the synthesis provider's default.
 
+With Games enabled, open /games and search for **Kanji to Kana**. Select Letter Workshop and play solo. For 電車, arrange the tiles to make でんしゃ.
+
 ## Expected Results
 
 Cards retain their authored meanings and complete reading links. Drawing and audio use the matching content; generated transformations are resolved by Cognis.

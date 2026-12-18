@@ -8,6 +8,8 @@ Das Japanisch-Paket stellt Sprachinhalte, Wörterbuchergänzungen, Schreibmuster
 
 Die administratorgeschützten Routen `GET`, `PUT` und `DELETE /api/v1/modules/study-language-ja/config` führen die Lese-, Speicher- und Löschabläufe des Moduls aus. PUT akzeptiert `voiceId` als Zeichenfolge: leer entfernt die Vorgabe, nichtleere Werte enthalten 1–128 Buchstaben, Ziffern, Unterstriche oder Bindestriche. Der Anfragekörper ist auf 2048 Byte begrenzt. Das Modul deklariert keinen deaktivierten API-Einstiegspunkt.
 
+Beim Start veröffentlicht das Modul `study-language-ja:gamePack` über `system:contracts` für die optionale Spielübersicht und die globale Suche. Die Auswahl in `data/games.json` ordnet sichtbaren Bibliotheks-IDs ihre Beschriftung und erste Lesung zu.
+
 ## Konfiguration
 
 Die optionale `voiceId` wählt erzeugte Sprache ohne Änderung der Herkunft gebündelter Aufnahmen. Einstellungen liegen über `db:executor` in der moduleigenen Tabelle `module_study_language_ja_config`, überstehen Deaktivierung und Neustart und werden bei Deinstallation entfernt. Bibliotheksschema, Inhaltsmanifest, Startdecks und Referenzinventare liegen unter `data/`; diese Inventare bestimmen die Verfügbarkeit statt festgeschriebener Gesamtzahlen im Handbuch.

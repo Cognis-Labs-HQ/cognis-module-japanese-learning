@@ -137,7 +137,7 @@ test("ingests the declarative pack through the host Library capability", async (
     );
     assert.deepEqual(
         contributions.map(({ id }) => id),
-        ["study:language:ja"],
+        ["study:language:ja", "study-language-ja:gamePack"],
     );
     assert.deepEqual(contributions[0].value.childComponents, []);
     assert.equal(contributions[0].value.code, "ja");

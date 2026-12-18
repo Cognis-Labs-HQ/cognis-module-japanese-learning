@@ -8,6 +8,8 @@ The Japanese pack contributes language content, dictionary enrichment, writing p
 
 Administrator-only `GET`, `PUT` and `DELETE /api/v1/modules/study-language-ja/config` execute the module’s read, save and clear flows. PUT accepts `voiceId` as a string: empty clears the override; nonempty values contain 1–128 letters, digits, underscores or hyphens. The request body is limited to 2048 bytes. The module declares no disabled API entrypoint.
 
+Bootstrap publishes `study-language-ja:gamePack` through `system:contracts` for the optional Games catalog and global search. The selection in `data/games.json` maps visible Library IDs to their labels and first readings.
+
 ## Configuration
 
 Optional `voiceId` selects generated speech without changing bundled recording provenance. Configuration uses the module-owned `module_study_language_ja_config` table through `db:executor`, survives disable/restart and is cleared on uninstall. Library schema, content manifest, starter decks and reference inventories are declared under `data/`; deployed availability comes from those inventories, not hardcoded totals in this manual.
