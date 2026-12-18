@@ -1,6 +1,6 @@
 # Japanese Games
 
-**Feature branch** `feature-language-games`
+**Feature Branch:** feature-language-games
 
 ## Play with readings from the Study library
 

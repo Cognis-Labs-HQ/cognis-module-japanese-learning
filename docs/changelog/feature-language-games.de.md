@@ -1,6 +1,6 @@
 # Japanischspiele
 
-**Funktionszweig** `feature-language-games`
+**Feature-Zweig:** feature-language-games
 
 ## Lesungen aus der Lernbibliothek üben
 

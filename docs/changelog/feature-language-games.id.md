@@ -1,6 +1,6 @@
 # Permainan Bahasa Jepang
 
-**Cabang fitur** `feature-language-games`
+**Cabang Fitur:** feature-language-games
 
 ## Berlatih membaca dari pustaka Study
 

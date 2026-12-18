@@ -1,6 +1,6 @@
 # 日本語ゲーム
 
-**機能ブランチ** `feature-language-games`
+**機能ブランチ:** feature-language-games
 
 ## 学習ライブラリの読みで遊ぶ
 
