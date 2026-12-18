@@ -23,6 +23,8 @@ export function withConfiguration(ctx = {}) {
                 return () => uiProviders.delete(definition.scriptUrl);
             }),
         getCapability(id) {
+            if (id === "system:contracts")
+                return ctx.contracts ?? { define() {} };
             return id === "db:executor" ? database : ctx.getCapability?.(id);
         },
         registerApiGet: ctx.registerApiGet ?? (() => {}),

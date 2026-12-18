@@ -1,3 +1,4 @@
+import { readGamePack } from "./api/games/index.js";
 import { Configuration } from "./api/configuration.js";
 import { readAudioInventory } from "./api/audio/inventory.js";
 import { createAudioProvider } from "./api/audio/index.js";
@@ -195,6 +196,20 @@ export async function bootstrapModule(ctx) {
         );
         receipt = await library.ingestContentPack(libraryRoot);
         ctx.contributePublicCapability("study:language:ja", LANGUAGE);
+        const gameContract = LANGUAGE.moduleId + ":gamePack";
+        ctx.getCapability("system:contracts").define(gameContract, {
+            version: 1,
+            kind: "object",
+            members: { games: "object" },
+            description: "Japanese practice games",
+        });
+        ctx.contributePublicCapability(
+            gameContract,
+            await readGamePack(
+                path.join(libraryRoot, "content"),
+                LANGUAGE.starterDecks,
+            ),
+        );
         ctx.flow.extend(
             "bootstrap-platform",
             "register-flows",

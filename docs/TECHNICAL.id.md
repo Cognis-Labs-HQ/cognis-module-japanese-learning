@@ -8,6 +8,8 @@ Paket bahasa Jepang menyediakan konten bahasa, pengayaan kamus, pola tulisan, da
 
 Rute khusus administrator `GET`, `PUT`, dan `DELETE /api/v1/modules/study-language-ja/config` menjalankan alur baca, simpan, dan hapus modul. PUT menerima string `voiceId`: kosong menghapus penggantian suara; nilai tidak kosong berisi 1–128 huruf, angka, garis bawah, atau tanda hubung. Badan permintaan dibatasi 2048 byte. Modul tidak mendeklarasikan titik masuk API saat nonaktif.
 
+Saat dimulai, modul menerbitkan `study-language-ja:gamePack` melalui `system:contracts` untuk katalog Permainan opsional dan pencarian global. Di `data/games.json`, isi `source.layer` dengan `characters` dan `source.starterDeck` dengan kunci dari `data/starter-decks.json` untuk mengikuti urutan dek. Untuk kosakata, `words` dengan `source.script` bernilai `Han` memilih kata yang terlihat dan mengandung kanji. Bacaan pertama menjadi jawaban. Kepingan memerlukan 2–32 unit UTF-16. Soal dan bacaan ambigu dikecualikan.
+
 ## Konfigurasi
 
 `voiceId` opsional memilih suara yang dihasilkan tanpa mengubah asal rekaman bawaan. Konfigurasi disimpan melalui `db:executor` dalam tabel milik modul `module_study_language_ja_config`, bertahan saat nonaktif/dimulai ulang, dan dibersihkan saat pencopotan. Skema Pustaka, manifes konten, dek awal, serta inventaris referensi berada di `data/`; ketersediaan berasal dari inventaris tersebut, bukan jumlah tetap dalam manual.

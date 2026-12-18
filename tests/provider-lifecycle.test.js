@@ -8,6 +8,7 @@ test("enable-disable-enable releases every live language contribution while reta
     const library = new Map();
     const audio = new Map();
     const capability = new Map();
+    const contracts = new Map();
     const routes = new Map();
     const staticRoots = new Map();
     const uiProviders = new Map();
@@ -20,6 +21,12 @@ test("enable-disable-enable releases every live language contribution while reta
             return dispose;
         };
         const base = {
+            contracts: {
+                define(id, definition) {
+                    assert.equal(contracts.has(id), false);
+                    register(contracts, id, definition);
+                },
+            },
             moduleRoot: process.cwd(),
             capabilities: {
                 require(id) {
@@ -63,6 +70,40 @@ test("enable-disable-enable releases every live language contribution while reta
             };
         const dispose = await bootstrapModule(withConfiguration(base));
         assert.equal(capability.has("study:language:ja"), true);
+        const gameContract = "study-language-ja:gamePack";
+        const definition = contracts.get(gameContract);
+        assert.equal(definition.version, 1);
+        assert.equal(definition.kind, "object");
+        assert.deepEqual(definition.members, { games: "object" });
+        const { games } = capability.get(gameContract);
+        assert.deepEqual(
+            games.map((game) => game.id),
+            ["hiragana", "katakana", "word-readings"],
+        );
+        assert.equal(new Map(games[0].pairs).get("し"), "shi");
+        assert.equal(new Map(games[1].pairs).get("シ"), "shi");
+        assert.equal(new Map(games[2].pairs).get("電車"), "でんしゃ");
+        for (const game of games) {
+            assert.ok(game.modes.length);
+            assert.ok(game.pairs.length >= 2 && game.pairs.length <= 1000);
+            assert.equal(Object.hasOwn(game, "source"), false);
+            assert.equal(new Set(game.modes).size, game.modes.length);
+            assert.deepEqual(Object.keys(game.title).sort(), [
+                "de",
+                "en",
+                "id",
+                "ja",
+            ]);
+            for (const index of [0, 1]) {
+                const labels = game.pairs.map((pair) => pair[index]);
+                assert.ok(
+                    labels.every(
+                        (label) => typeof label === "string" && label.trim(),
+                    ),
+                );
+                assert.equal(new Set(labels).size, labels.length);
+            }
+        }
         assert.equal(audio.size, 1);
         assert.ok(library.size >= 2);
         assert.equal(routes.size, 3);
@@ -76,7 +117,8 @@ test("enable-disable-enable releases every live language contribution while reta
         dispose();
         for (const release of scopedDisposers.reverse()) release();
         assert.equal(
-            capability.size +
+            contracts.size +
+                capability.size +
                 audio.size +
                 library.size +
                 routes.size +

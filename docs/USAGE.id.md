@@ -18,6 +18,8 @@ Gunakan ? untuk mengulang panduan bahasa setelah selesai. Panduan dapat membuka 
 
 Administrator dapat menyimpan ID suara opsional di pengaturan modul bahasa ini. Pilihan tersebut hanya berlaku bila layanan ElevenLabs terpisah terkonfigurasi; rekaman bawaan mempertahankan suara aslinya. Mengosongkan pilihan memakai suara bawaan penyedia sintesis.
 
+Jika Permainan aktif, buka /games dan cari **Kanji ke Kana**. Pilih Bengkel Huruf lalu main sendiri. Untuk 電車, susun kepingan menjadi でんしゃ. Permainan menggunakan pustaka bawaan Study. Kartu pribadi tetap privat.
+
 ## Hasil yang Diharapkan
 
 Kartu mempertahankan makna dan tautan bacaan lengkap yang ditulis penyedia. Gambar serta audio sesuai konten; transformasi yang dihasilkan diresolusikan oleh Cognis.

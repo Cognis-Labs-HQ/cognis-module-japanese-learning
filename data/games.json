@@ -1,0 +1,49 @@
+{
+    "games": [
+        {
+            "id": "hiragana",
+            "title": {
+                "en": "Hiragana Readings",
+                "de": "Hiragana lesen",
+                "id": "Baca Hiragana",
+                "ja": "ひらがなの読み方"
+            },
+            "modes": ["match", "recall", "choice", "memory"],
+            "tags": ["Japanese", "日本語", "characters"],
+            "source": {
+                "layer": "characters",
+                "starterDeck": "hiragana-basics"
+            }
+        },
+        {
+            "id": "katakana",
+            "title": {
+                "en": "Katakana Intercept",
+                "de": "Katakana abfangen",
+                "id": "Tangkap Katakana",
+                "ja": "カタカナ迎撃"
+            },
+            "modes": ["orbit", "verdict", "match", "recall"],
+            "tags": ["Japanese", "日本語", "characters"],
+            "source": {
+                "layer": "characters",
+                "starterDeck": "katakana-basics"
+            }
+        },
+        {
+            "id": "word-readings",
+            "title": {
+                "en": "Kanji to Kana",
+                "de": "Von Kanji zu Kana",
+                "id": "Kanji ke Kana",
+                "ja": "漢字をかなにしよう"
+            },
+            "modes": ["tiles", "choice", "memory", "recall"],
+            "tags": ["Japanese", "日本語", "words"],
+            "source": {
+                "layer": "words",
+                "script": "Han"
+            }
+        }
+    ]
+}
