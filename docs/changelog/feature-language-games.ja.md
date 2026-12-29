@@ -31,3 +31,4 @@
 - [b2d07cf](https://github.com/Cognis-Labs-HQ/cognis-module-japanese-learning/commit/b2d07cf0b32b87b5431eab93669616f5497de4c9)
 - [9bd814c](https://github.com/Cognis-Labs-HQ/cognis-module-japanese-learning/commit/9bd814c3ec05cb185b8f571b8a555467e1fdafd0)
 - [0b74177](https://github.com/Cognis-Labs-HQ/cognis-module-japanese-learning/commit/0b7417701a3be8a17bfe6c43d135ce136002be1d)
+- [b14ea99](https://github.com/Cognis-Labs-HQ/cognis-module-japanese-learning/commit/b14ea994095cd5ec98a865827bc8b27c1c3bc735)
