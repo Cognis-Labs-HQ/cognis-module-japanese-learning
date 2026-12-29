@@ -18,7 +18,9 @@ Use ? to replay the language guide after completion. The guide can open card det
 
 Administrators can optionally save a voice ID in this language module's Settings. It selects a voice only when the separate ElevenLabs service is configured; bundled recordings keep their original voices. Clearing the override returns to the synthesis provider's default.
 
-With Games enabled, open /games and search for **Kanji to Kana**. Select Letter Workshop and play solo. For 電車, arrange the tiles to make でんしゃ. Games use the bundled Study library. Personal cards stay private.
+With Games enabled, open /games and search for **Kanji To Kana**. Select Letter Workshop and arrange でんしゃ for 電車. For context, try **Restore The Study Sentence’s Particle** or **Restore The Study Sentence’s Verb**; use the English meaning to recover the omitted constituent from the authored example rather than translating freely. Bundled decks can be used in the compatible group modes.
+
+On a host with live Library practice, look for **Library:** decks for verb forms such as て形 and ません形, adjective forms, whole-sentence reading, and sentence reconstruction from English using word-order tiles. **My & class:** decks focus on your own cards and cards from accessible classes whenever there are at least two distinct playable pairs. Edits, added cards and changes to classroom access are reflected when starting a new game. If the focused deck has insufficient cards, eligible content can still appear in the broader Library deck. These account-scoped decks are for individual practice, not shared rooms or XP rewards. Choose an exercise with English glosses only when you want to practise using English; cards without an unambiguous authored English meaning are not used for that exercise.
 
 ## Expected Results
 

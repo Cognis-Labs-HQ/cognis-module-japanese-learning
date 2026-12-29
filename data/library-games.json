@@ -1,0 +1,255 @@
+{
+    "prefixes": {
+        "library": "module.study.language.ja.games.scope.library",
+        "personal": "module.study.language.ja.games.scope.personal"
+    },
+    "games": [
+        {
+            "id": "vocabulary-meaning",
+            "titleKey": "module.study.language.ja.games.exercise.vocabulary.meaning.title",
+            "modes": ["choice", "match", "memory"],
+            "tags": ["Japanese", "日本語", "words", "meaning"],
+            "source": {
+                "kind": "meaning",
+                "layer": "words"
+            },
+            "public": true
+        },
+        {
+            "id": "vocabulary-recall",
+            "titleKey": "module.study.language.ja.games.exercise.vocabulary.recall.title",
+            "modes": ["choice", "match", "tiles"],
+            "tags": ["Japanese", "日本語", "words", "meaning"],
+            "source": {
+                "kind": "meaning",
+                "layer": "words",
+                "reverse": true
+            }
+        },
+        {
+            "id": "word-readings",
+            "titleKey": "module.study.language.ja.games.exercise.word.readings.title",
+            "modes": ["choice", "recall", "tiles", "match"],
+            "tags": ["Japanese", "日本語", "words", "readings"],
+            "source": {
+                "kind": "reading",
+                "layer": "words",
+                "script": "Han"
+            }
+        },
+        {
+            "id": "kanji-meaning",
+            "titleKey": "module.study.language.ja.games.exercise.kanji.meaning.title",
+            "modes": ["choice", "match", "memory"],
+            "tags": ["Japanese", "日本語", "characters", "meaning"],
+            "source": {
+                "kind": "meaning",
+                "layer": "alt-characters"
+            },
+            "public": true
+        },
+        {
+            "id": "sentence-meaning",
+            "titleKey": "module.study.language.ja.games.exercise.sentence.meaning.title",
+            "modes": ["choice", "match"],
+            "tags": ["Japanese", "日本語", "sentences", "meaning"],
+            "source": {
+                "kind": "meaning",
+                "layer": "sentences"
+            },
+            "public": true
+        },
+        {
+            "id": "sentence-order",
+            "titleKey": "module.study.language.ja.games.exercise.sentence.order.title",
+            "modes": ["sequence", "choice"],
+            "tags": ["Japanese", "日本語", "sentences", "meaning"],
+            "source": {
+                "kind": "meaning",
+                "layer": "sentences",
+                "reverse": true,
+                "sequence": true
+            }
+        },
+        {
+            "id": "sentence-readings",
+            "titleKey": "module.study.language.ja.games.exercise.sentence.readings.title",
+            "modes": ["choice", "recall", "tiles", "match"],
+            "tags": ["Japanese", "日本語", "sentences", "readings"],
+            "source": {
+                "kind": "reading",
+                "layer": "sentences",
+                "script": "Han"
+            },
+            "public": true
+        },
+        {
+            "id": "particle-functions",
+            "titleKey": "module.study.language.ja.games.exercise.particle.functions.title",
+            "modes": ["choice", "match", "memory", "recall"],
+            "tags": ["Japanese", "日本語", "grammar", "particles"],
+            "source": {
+                "kind": "meaning",
+                "layer": "particles",
+                "reverse": true
+            },
+            "public": true
+        },
+        {
+            "id": "particle-restoration",
+            "titleKey": "module.study.language.ja.games.exercise.particle.restoration.title",
+            "modes": ["choice", "recall"],
+            "tags": ["Japanese", "日本語", "sentences", "grammar", "particles"],
+            "source": {
+                "kind": "cloze",
+                "layer": "sentences",
+                "target": "particle"
+            },
+            "public": true
+        },
+        {
+            "id": "verb-restoration",
+            "titleKey": "module.study.language.ja.games.exercise.verb.restoration.title",
+            "modes": ["choice", "recall"],
+            "tags": ["Japanese", "日本語", "sentences", "grammar", "verbs"],
+            "source": {
+                "kind": "cloze",
+                "layer": "sentences",
+                "target": "verb"
+            },
+            "public": true
+        },
+        {
+            "id": "verb-te-form",
+            "titleKey": "module.study.language.ja.games.exercise.verb.te.form.title",
+            "modes": ["choice", "recall", "tiles", "match"],
+            "tags": ["Japanese", "日本語", "grammar", "verbs"],
+            "source": {
+                "kind": "transform",
+                "layer": "words",
+                "family": "verb",
+                "state": "te-form"
+            }
+        },
+        {
+            "id": "verb-polite",
+            "titleKey": "module.study.language.ja.games.exercise.verb.polite.title",
+            "modes": ["choice", "recall", "tiles", "match"],
+            "tags": ["Japanese", "日本語", "grammar", "verbs"],
+            "source": {
+                "kind": "transform",
+                "layer": "words",
+                "family": "verb",
+                "state": "polite"
+            }
+        },
+        {
+            "id": "verb-negative",
+            "titleKey": "module.study.language.ja.games.exercise.verb.negative.title",
+            "modes": ["choice", "recall", "tiles", "match"],
+            "tags": ["Japanese", "日本語", "grammar", "verbs"],
+            "source": {
+                "kind": "transform",
+                "layer": "words",
+                "family": "verb",
+                "state": "negative"
+            }
+        },
+        {
+            "id": "verb-past",
+            "titleKey": "module.study.language.ja.games.exercise.verb.past.title",
+            "modes": ["choice", "recall", "tiles", "match"],
+            "tags": ["Japanese", "日本語", "grammar", "verbs"],
+            "source": {
+                "kind": "transform",
+                "layer": "words",
+                "family": "verb",
+                "state": "past"
+            }
+        },
+        {
+            "id": "verb-polite-negative",
+            "titleKey": "module.study.language.ja.games.exercise.verb.polite.negative.title",
+            "modes": ["choice", "recall", "tiles", "match"],
+            "tags": ["Japanese", "日本語", "grammar", "verbs"],
+            "source": {
+                "kind": "transform",
+                "layer": "words",
+                "family": "verb",
+                "state": "polite-negative"
+            }
+        },
+        {
+            "id": "verb-negative-past",
+            "titleKey": "module.study.language.ja.games.exercise.verb.negative.past.title",
+            "modes": ["choice", "recall", "tiles", "match"],
+            "tags": ["Japanese", "日本語", "grammar", "verbs"],
+            "source": {
+                "kind": "transform",
+                "layer": "words",
+                "family": "verb",
+                "state": "negative-past"
+            }
+        },
+        {
+            "id": "verb-desire",
+            "titleKey": "module.study.language.ja.games.exercise.verb.desire.title",
+            "modes": ["choice", "recall", "tiles", "match"],
+            "tags": ["Japanese", "日本語", "grammar", "verbs"],
+            "source": {
+                "kind": "transform",
+                "layer": "words",
+                "family": "verb",
+                "state": "desire"
+            }
+        },
+        {
+            "id": "verb-potential",
+            "titleKey": "module.study.language.ja.games.exercise.verb.potential.title",
+            "modes": ["choice", "recall", "tiles", "match"],
+            "tags": ["Japanese", "日本語", "grammar", "verbs"],
+            "source": {
+                "kind": "transform",
+                "layer": "words",
+                "family": "verb",
+                "state": "potential"
+            }
+        },
+        {
+            "id": "adjective-adverb",
+            "titleKey": "module.study.language.ja.games.exercise.adjective.adverb.title",
+            "modes": ["choice", "recall", "tiles", "match"],
+            "tags": ["Japanese", "日本語", "grammar", "adjectives"],
+            "source": {
+                "kind": "transform",
+                "layer": "words",
+                "family": "adjective",
+                "state": "adverb"
+            }
+        },
+        {
+            "id": "adjective-negative",
+            "titleKey": "module.study.language.ja.games.exercise.adjective.negative.title",
+            "modes": ["choice", "recall", "tiles", "match"],
+            "tags": ["Japanese", "日本語", "grammar", "adjectives"],
+            "source": {
+                "kind": "transform",
+                "layer": "words",
+                "family": "adjective",
+                "state": "negative"
+            }
+        },
+        {
+            "id": "adjective-past",
+            "titleKey": "module.study.language.ja.games.exercise.adjective.past.title",
+            "modes": ["choice", "recall", "tiles", "match"],
+            "tags": ["Japanese", "日本語", "grammar", "adjectives"],
+            "source": {
+                "kind": "transform",
+                "layer": "words",
+                "family": "adjective",
+                "state": "past"
+            }
+        }
+    ]
+}

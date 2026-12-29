@@ -8,7 +8,7 @@ Pelajari Kana, Kanji, kosakata, dan kalimat bahasa Jepang di Cognis Study.
 - Ikuti bacaan Kanji lengkap menuju Kana, bukan menganggap satu bunyi sebagai seluruh bacaan.
 - Latih pola guratan yang tersedia dan dengarkan rekaman bacaan pilihan.
 - Gunakan dek awal seperti Dasar Hiragana dan Dasar Katakana, atau cari kata melalui Jisho.
-- Jika Permainan aktif, coba Baca Hiragana, Tangkap Katakana, Kanji ke Kana.
+- Jika Permainan aktif, latih kana, kosakata, makna, bacaan kalimat, tata bahasa, dan penggunaan partikel. Latihan pustaka dapat menggunakan kartu pribadi serta kartu kelas yang dapat diakses dengan host yang kompatibel.
 
 ## Sebelum Memulai
 

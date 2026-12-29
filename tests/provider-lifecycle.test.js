@@ -5,6 +5,7 @@ import { withConfiguration } from "../api/tests/configuration-context.js";
 
 test("enable-disable-enable releases every live language contribution while retaining imported data", async () => {
     let ingestions = 0;
+    let practiceReads = 0;
     const library = new Map();
     const audio = new Map();
     const capability = new Map();
@@ -40,6 +41,15 @@ test("enable-disable-enable releases every live language contribution while reta
                         async ingestContentPack() {
                             ingestions++;
                             return { packId: "retained" };
+                        },
+                        async readPracticeContent(actor, schemaId) {
+                            practiceReads++;
+                            assert.deepEqual(actor, {
+                                accountId: "learner",
+                                role: "user",
+                            });
+                            assert.equal(schemaId, "japanese-core");
+                            return { entries: [], transformations: {} };
                         },
                         async deleteContentPack() {
                             assert.fail("Disable must retain content");
@@ -78,7 +88,18 @@ test("enable-disable-enable releases every live language contribution while reta
         const { games } = capability.get(gameContract);
         assert.deepEqual(
             games.map((game) => game.id),
-            ["hiragana", "katakana", "word-readings"],
+            [
+                "hiragana",
+                "katakana",
+                "word-readings",
+                "study-vocabulary-meaning",
+                "study-kanji-meaning",
+                "study-sentence-meaning",
+                "study-sentence-readings",
+                "study-particle-functions",
+                "study-particle-restoration",
+                "study-verb-restoration",
+            ],
         );
         assert.equal(new Map(games[0].pairs).get("し"), "shi");
         assert.equal(new Map(games[1].pairs).get("シ"), "shi");
@@ -104,6 +125,18 @@ test("enable-disable-enable releases every live language contribution while reta
                 assert.equal(new Set(labels).size, labels.length);
             }
         }
+        const sourceContract = "study-language-ja:gameSource";
+        assert.deepEqual(contracts.get(sourceContract).members, {
+            read: "function",
+        });
+        assert.equal(contracts.get(sourceContract).version, 1);
+        assert.equal(practiceReads, cycle);
+        assert.deepEqual(
+            await capability
+                .get(sourceContract)
+                .read({ accountId: "learner", role: "user" }),
+            { games: [] },
+        );
         assert.equal(audio.size, 1);
         assert.ok(library.size >= 2);
         assert.equal(routes.size, 3);
@@ -114,7 +147,12 @@ test("enable-disable-enable releases every live language contribution while reta
                 "study-language-ja:tutorials",
             ),
         );
+        const capturedSource = capability.get(sourceContract);
         dispose();
+        await assert.rejects(
+            capturedSource.read({ accountId: "learner", role: "user" }),
+            /study_language_games_unavailable/,
+        );
         for (const release of scopedDisposers.reverse()) release();
         assert.equal(
             contracts.size +
@@ -128,4 +166,5 @@ test("enable-disable-enable releases every live language contribution while reta
         );
     }
     assert.equal(ingestions, 2);
+    assert.equal(practiceReads, 2);
 });

@@ -52,7 +52,7 @@ test("both kana games use the complete matching starter deck in its published or
         layers.get("characters").map((record) => [record.id, record]),
     );
     for (const game of games.filter((game) =>
-        game.tags.includes("characters"),
+        ["hiragana", "katakana"].includes(game.id),
     )) {
         const deck = starterDecks.find(
             (entry) => entry.key === game.id + "-basics",

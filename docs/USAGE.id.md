@@ -18,7 +18,9 @@ Gunakan ? untuk mengulang panduan bahasa setelah selesai. Panduan dapat membuka 
 
 Administrator dapat menyimpan ID suara opsional di pengaturan modul bahasa ini. Pilihan tersebut hanya berlaku bila layanan ElevenLabs terpisah terkonfigurasi; rekaman bawaan mempertahankan suara aslinya. Mengosongkan pilihan memakai suara bawaan penyedia sintesis.
 
-Jika Permainan aktif, buka /games dan cari **Kanji ke Kana**. Pilih Bengkel Huruf lalu main sendiri. Untuk 電車, susun kepingan menjadi でんしゃ. Permainan menggunakan pustaka bawaan Study. Kartu pribadi tetap privat.
+Jika Permainan aktif, buka /games dan cari **Kanji ke Kana**. Pilih Bengkel Huruf dan susun でんしゃ untuk 電車. Untuk berlatih dalam konteks, coba **Lengkapi Partikel dalam Kalimat Studi** atau **Lengkapi Kata Kerja dalam Kalimat Studi**. Gunakan makna bahasa Inggris untuk memulihkan unsur yang dihilangkan dari contoh asli, bukan menerjemahkan secara bebas. Dek bawaan dapat digunakan dalam mode kelompok yang kompatibel.
+
+Pada host yang mendukung latihan pustaka langsung, cari dek **Pustaka:** untuk bentuk verba seperti て形 dan ません形, bentuk adjektiva, bacaan kalimat utuh, dan penyusunan kalimat Jepang dari bahasa Inggris dengan kepingan kata. Dek **Pribadi & kelas:** berfokus pada kartu sendiri dan kartu dari kelas yang dapat diakses ketika tersedia sedikitnya dua pasangan unik yang dapat dimainkan. Suntingan, kartu tambahan, dan perubahan akses kelas tercermin saat memulai permainan baru. Bila kartu untuk dek khusus belum mencukupi, kartu yang memenuhi syarat tetap dapat muncul di dek Pustaka umum. Dek berdasarkan akun ini untuk latihan individu, bukan ruang bersama atau hadiah XP. Pilih latihan bermakna bahasa Inggris jika ingin menggunakan bahasa Inggris sebagai bantuan; kartu tanpa makna bahasa Inggris yang jelas dan ditulis sebelumnya tidak digunakan untuk latihan tersebut.
 
 ## Hasil yang Diharapkan
 

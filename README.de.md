@@ -8,7 +8,7 @@ Lernen Sie japanische Kana, Kanji, Wörter und Sätze in Cognis Study.
 - Vollständigen Kanji-Lesungen zu ihren Kana folgen, statt einen einzelnen Laut als ganze Lesung zu behandeln.
 - Verfügbare Strichmuster üben und Aufnahmen der gewählten Lesung hören.
 - Einstiegsdecks wie Hiragana-Grundlagen und Katakana-Grundlagen verwenden oder Wörter mit Jisho suchen.
-- Mit aktivierten Spielen verfügbar sind Hiragana lesen, Katakana abfangen, Von Kanji zu Kana.
+- Übe bei aktivierten Spielen Kana, Wortschatz, Bedeutungen, Satzlesungen, Grammatik und Partikeln. Mit einem kompatiblen Host verwendet die Bibliothekspraxis auch persönliche und zugängliche Klassenkarten.
 
 ## Vor dem Start
 

@@ -8,7 +8,7 @@ Study Japanese Kana, Kanji, vocabulary and sentences in Cognis Study.
 - Follow complete Kanji readings to their Kana rather than treating a single sound as an entire reading.
 - Practise available stroke patterns and hear recordings for the selected reading.
 - Use starter decks such as Hiragana Basics and Katakana Basics, or look up words with Jisho.
-- With Games enabled, try Hiragana Readings, Katakana Intercept, Kanji to Kana.
+- With Games enabled, practise kana, vocabulary, meanings, sentence readings, grammar and particle use. Library practice can draw from personal and accessible classroom cards with the compatible host.
 
 ## Before You Start
 

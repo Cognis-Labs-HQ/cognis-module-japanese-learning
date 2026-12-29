@@ -1,4 +1,6 @@
 import { readContentLayers } from "../reuse/content.js";
+import { buildLibraryGames } from "./library.js";
+import { gameTitle } from "./titles.js";
 import selection from "../../data/games.json" with { type: "json" };
 
 export function readingPairs(records, source, starterDecks) {
@@ -45,12 +47,29 @@ export async function readGamePack(contentRoot, starterDecks) {
     const layers = await readContentLayers(contentRoot, [
         "characters",
         "words",
+        "alt-characters",
+        "definitions",
+        "particles",
+        "sentences",
     ]);
-    const games = selection.games.map(({ source, ...game }) => {
+    const games = selection.games.map(({ source, titleKey, ...game }) => {
         const records = layers.get(source.layer);
         if (!records) throw new Error("unknown_game_layer");
         const pairs = readingPairs(records, source, starterDecks);
-        return { ...game, pairs };
+        return { ...game, title: gameTitle(titleKey), pairs };
     });
-    return { games };
+    const bundled = [...layers].flatMap(([layer, records]) =>
+        records.map((record) => ({
+            ...record,
+            schemaId: "japanese-core",
+            scope: "global",
+            layer,
+        })),
+    );
+    return {
+        games: [
+            ...games,
+            ...buildLibraryGames({ entries: bundled }, true).games,
+        ],
+    };
 }

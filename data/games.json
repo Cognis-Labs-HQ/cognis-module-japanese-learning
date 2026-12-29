@@ -2,12 +2,7 @@
     "games": [
         {
             "id": "hiragana",
-            "title": {
-                "en": "Hiragana Readings",
-                "de": "Hiragana lesen",
-                "id": "Baca Hiragana",
-                "ja": "ひらがなの読み方"
-            },
+            "titleKey": "module.study.language.ja.games.public.hiragana.title",
             "modes": ["match", "recall", "choice", "memory"],
             "tags": ["Japanese", "日本語", "characters"],
             "source": {
@@ -17,12 +12,7 @@
         },
         {
             "id": "katakana",
-            "title": {
-                "en": "Katakana Intercept",
-                "de": "Katakana abfangen",
-                "id": "Tangkap Katakana",
-                "ja": "カタカナ迎撃"
-            },
+            "titleKey": "module.study.language.ja.games.public.katakana.title",
             "modes": ["orbit", "verdict", "match", "recall"],
             "tags": ["Japanese", "日本語", "characters"],
             "source": {
@@ -32,12 +22,7 @@
         },
         {
             "id": "word-readings",
-            "title": {
-                "en": "Kanji to Kana",
-                "de": "Von Kanji zu Kana",
-                "id": "Kanji ke Kana",
-                "ja": "漢字をかなにしよう"
-            },
+            "titleKey": "module.study.language.ja.games.public.word.readings.title",
             "modes": ["tiles", "choice", "memory", "recall"],
             "tags": ["Japanese", "日本語", "words"],
             "source": {
