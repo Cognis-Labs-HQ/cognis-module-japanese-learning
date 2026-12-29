@@ -26,5 +26,4 @@ Game titles and the Library and personal/class scope formats are resolved from t
 
 - [b2d07cf](https://github.com/Cognis-Labs-HQ/cognis-module-japanese-learning/commit/b2d07cf0b32b87b5431eab93669616f5497de4c9)
 - [9bd814c](https://github.com/Cognis-Labs-HQ/cognis-module-japanese-learning/commit/9bd814c3ec05cb185b8f571b8a555467e1fdafd0)
-- [e28297b](https://github.com/Cognis-Labs-HQ/cognis-module-japanese-learning/commit/e28297b69df42bf1a8e5fa516e7685df29edabbb)
-- [b7602d9](https://github.com/Cognis-Labs-HQ/cognis-module-japanese-learning/commit/b7602d9f49b8158896026e7d150f277adb57bd77)
+- [0b74177](https://github.com/Cognis-Labs-HQ/cognis-module-japanese-learning/commit/0b7417701a3be8a17bfe6c43d135ce136002be1d)
