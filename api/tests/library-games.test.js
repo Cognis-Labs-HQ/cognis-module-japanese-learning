@@ -620,3 +620,179 @@ test("large personal libraries cannot crowd eligible classroom forms out of the 
         ]);
     }
 });
+
+test("contextual grammar and orthography use authored constituents, exact host forms and authorized meanings", () => {
+    const { global, personal, classroom } = fixture();
+    const entries = [...global, ...personal, ...classroom];
+    for (const [group, verb] of [
+        [personal, "personal-verb"],
+        [classroom, "class-verb"],
+    ]) {
+        const example = group.find((record) => record.layer === "sentences");
+        example.label = example.label.replace(/する$/, "した");
+        example.fields.pronunciation = [
+            example.fields.pronunciation[0].replace(/する$/, "した"),
+        ];
+        const gloss = group.find(
+            (record) => record.id === example.references.at(-1).entryId,
+        );
+        gloss.fields.translations.en = gloss.fields.translations.en
+            .replace("I review", "I reviewed")
+            .replace("I prepare", "I prepared");
+        example.references.find(
+            (reference) => reference.entryId === verb,
+        ).transformation = {
+            setId: "irregular-suru",
+            path: ["past"],
+        };
+    }
+    const transformations = {
+        "personal-verb": [
+            { ...form("past", "復習した"), pronunciation: "ふくしゅうした" },
+        ],
+        "class-verb": [
+            { ...form("past", "予習した"), pronunciation: "よしゅうした" },
+        ],
+    };
+    const games = gameMap({ entries, transformations });
+    const pairs = (id) => new Map(games.get("library-my-" + id).pairs);
+    assert.equal(
+        pairs("noun-restoration").get(
+            "【　】で復習した — I reviewed at the library.",
+        ),
+        "図書館",
+    );
+    assert.equal(
+        pairs("context-readings").get("図書館で【復習した】"),
+        "ふくしゅうした",
+    );
+    assert.equal(
+        pairs("context-dictionary-form").get("授業を【予習した】"),
+        "予習する",
+    );
+    assert.equal(
+        pairs("sentence-spelling").get(
+            "としょかんでふくしゅうした — I reviewed at the library.",
+        ),
+        "図書館で復習した",
+    );
+    assert.ok(
+        !gameMap({ entries, transformations: {} }).has(
+            "library-my-context-dictionary-form",
+        ),
+    );
+    assert.ok(
+        !gameMap({ entries: [...global, ...personal], transformations }).has(
+            "library-my-context-dictionary-form",
+        ),
+    );
+});
+
+test("adjective restoration recovers precisely the authored inflection and excludes missing constituents", () => {
+    const { global, personal, classroom } = fixture();
+    const personalAdjective = word(
+        "personal-adjective",
+        "静か",
+        "しずか",
+        "adjective-definition",
+        "user",
+        "lexical:adjective",
+    );
+    const classAdjective = word(
+        "class-adjective",
+        "新しい",
+        "あたらしい",
+        "adjective-definition",
+        "class",
+        "lexical:adjective",
+    );
+    const entries = [
+        ...global,
+        ...personal,
+        ...classroom,
+        personalAdjective,
+        classAdjective,
+        definition("quiet-library", "A quiet library", "user"),
+        definition("new-lesson", "A new lesson", "class"),
+        sentence(
+            "quiet-example",
+            "静かな図書館",
+            "しずかなとしょかん",
+            [
+                ["personal-adjective", "words"],
+                ["library", "words"],
+            ],
+            "quiet-library",
+            "user",
+        ),
+        sentence(
+            "new-example",
+            "新しい授業",
+            "あたらしいじゅぎょう",
+            [
+                ["class-adjective", "words"],
+                ["lesson", "words"],
+            ],
+            "new-lesson",
+            "class",
+        ),
+    ];
+    entries.find(
+        (record) => record.id === "quiet-example",
+    ).references[0].transformation = {
+        setId: "na-adjective",
+        path: ["attributive"],
+    };
+    const transformations = {
+        "personal-adjective": [
+            {
+                setId: "na-adjective",
+                path: ["attributive"],
+                value: "静かな",
+                pronunciation: "しずかな",
+                state: "attributive",
+            },
+        ],
+    };
+    const games = gameMap({ entries, transformations });
+    const pairs = new Map(games.get("library-my-adjective-restoration").pairs);
+    assert.equal(pairs.get("【　】図書館 — A quiet library"), "静かな");
+    assert.equal(pairs.get("【　】授業 — A new lesson"), "新しい");
+    assert.ok(
+        !gameMap({
+            entries: entries.filter(
+                (record) => record.id !== "class-adjective",
+            ),
+            transformations,
+        }).has("library-my-adjective-restoration"),
+    );
+});
+
+test("advanced verb production and dictionary recovery use only resolved forms", () => {
+    const { global, personal, classroom } = fixture();
+    const entries = [...global, ...personal, ...classroom];
+    const transformations = {
+        "personal-verb": [
+            form("causative", "復習させる"),
+            form("conditional", "復習すれば"),
+        ],
+        "class-verb": [
+            form("causative", "予習させる"),
+            form("conditional", "予習すれば"),
+        ],
+    };
+    const games = gameMap({ entries, transformations });
+    assert.deepEqual(games.get("library-my-verb-causative").pairs, [
+        ["復習する", "復習させる"],
+        ["予習する", "予習させる"],
+    ]);
+    for (const [prompt, answer] of games.get("library-my-verb-dictionary-form")
+        .pairs) {
+        const resolved = Object.entries(transformations).find(
+            ([id]) =>
+                entries.find((record) => record.id === id).label === answer,
+        )[1];
+        assert.ok(resolved.some((form) => form.value === prompt));
+    }
+    assert.ok(!games.has("library-my-verb-passive"));
+});

@@ -22,6 +22,8 @@ Administratoren können in den Einstellungen dieses Sprachmoduls eine optionale 
 
 Auf einem Host mit dynamischer Bibliothekspraxis findest du unter **Bibliothek:** Verbformen wie て形 und ません形, Adjektivformen, ganze Satzlesungen und die Rekonstruktion japanischer Sätze aus dem Englischen mit Wortbausteinen. Unter **Meine & Klassen:** findest du eigene Karten und Karten zugänglicher Klassen, sobald mindestens zwei eindeutige spielbare Paare vorliegen. Bearbeitungen, neue Karten und Änderungen der Klassenberechtigungen werden beim Start eines neuen Spiels berücksichtigt. Bei zu wenigen Karten für ein fokussiertes Deck können geeignete Karten dennoch im allgemeinen Bibliotheksdeck erscheinen. Kontobezogene Decks dienen der Einzelübung und nicht gemeinsamen Räumen oder XP-Belohnungen. Wähle Übungen mit englischen Bedeutungen, wenn du Englisch als Hilfssprache verwenden möchtest. Karten ohne eindeutige verfasste englische Bedeutung werden dafür ausgelassen.
 
+Ergänze Nomen und Adjektive, lies das markierte Wort im Satz, bestimme seine Wörterbuchform und bilde den geschriebenen Satz aus Kana und seiner hinterlegten englischen Bedeutung. Die Übungen stammen aus zugänglichen Studiokarten. Bei einer transformierten Wortform werden Schreibweise und Aussprache des Hosts verwendet; unvollständige oder widersprüchliche Referenzen werden ausgeschlossen. Fortgeschrittene Verbübungen umfassen höfliche Vergangenheits-, Passiv-, Kausativ- sowie bejahte und verneinte Konditionalformen und die Bestimmung der Wörterbuchform aus einer ausgewählten Konjugation.
+
 ## Erwartete Ergebnisse
 
 Karten behalten verfasste Bedeutungen und vollständige Lesungsverknüpfungen. Zeichnung und Audio passen zum Inhalt; Cognis löst erzeugte Transformationen auf.

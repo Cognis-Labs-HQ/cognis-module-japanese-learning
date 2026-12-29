@@ -22,6 +22,10 @@ A compatible host supplies authorized Library cards and resolved verb/adjective 
 
 Game titles and the Library and personal/class scope formats are resolved from the module XML locale resources, including mandatory English fallback.
 
+## Further contextual practice
+
+Use noun and adjective restoration, reading the bracketed word in context, recovering its dictionary form, and reconstructing the written sentence from kana plus its authored English meaning. The exercises refresh from accessible Study cards. A transformed word uses the host-resolved spelling and pronunciation; incomplete or contradictory references are excluded. Advanced verb practice includes polite past, passive, causative, affirmative and negative conditional forms, and recovering a dictionary form from a sampled conjugation.
+
 ## Commits
 
 - [b2d07cf](https://github.com/Cognis-Labs-HQ/cognis-module-japanese-learning/commit/b2d07cf0b32b87b5431eab93669616f5497de4c9)

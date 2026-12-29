@@ -57,16 +57,27 @@ function constituent(reference, entries, transformations) {
     const target = entries.get(reference.entryId);
     if (!target || target.layer !== reference.relation || target.hidden)
         return null;
-    if (!reference.transformation) return target.label;
+    if (!reference.transformation)
+        return {
+            target,
+            value: target.label,
+            pronunciation: uniqueText(readings(target)),
+        };
     const resolved = (transformations[target.id] ?? []).find(
         (form) =>
             form.setId === reference.transformation.setId &&
             samePath(form.path, reference.transformation.path),
     );
-    return resolved?.value ?? null;
+    return resolved
+        ? {
+              target,
+              value: resolved.value,
+              pronunciation: uniqueText([resolved.pronunciation]),
+          }
+        : null;
 }
 
-function clozePairs(record, source, entries, transformations) {
+function sentenceComposition(record, entries, transformations) {
     const composition = references(record, ["words", "particles"]).sort(
         (left, right) => left.position - right.position,
     );
@@ -78,24 +89,36 @@ function clozePairs(record, source, entries, transformations) {
     const parts = composition.map((reference) =>
         constituent(reference, entries, transformations),
     );
-    const meaning = uniqueText(englishMeanings(record, entries));
     if (
-        !meaning ||
-        parts.some((part) => typeof part !== "string" || !part.trim()) ||
-        parts.join("").normalize() !== record.label.normalize()
+        parts.some(
+            (part) => typeof part?.value !== "string" || !part.value.trim(),
+        ) ||
+        parts
+            .map((part) => part.value)
+            .join("")
+            .normalize() !== record.label.normalize()
     )
         return [];
+    return parts.map((part, index) => ({
+        ...part,
+        reference: composition[index],
+    }));
+}
 
-    return composition.flatMap((reference, index) => {
-        const target = entries.get(reference.entryId);
+function clozePairs(record, source, entries, transformations) {
+    const parts = sentenceComposition(record, entries, transformations);
+    const meaning = uniqueText(englishMeanings(record, entries));
+    if (!meaning) return [];
+
+    return parts.flatMap(({ reference, target, value }, index) => {
         const matches =
             source.target === "particle"
                 ? reference.relation === "particles"
                 : reference.relation === "words" &&
-                  target?.class === "lexical:verb";
+                  target.class === "lexical:" + source.target;
         if (!matches) return [];
-        const answer = parts[index];
-        const masked = [...parts];
+        const answer = value;
+        const masked = parts.map((part) => part.value);
         masked[index] = "【　】";
         // The task is to restore the authored sentence, not to claim that
         // another grammatically valid sentence could never use a different word.
@@ -103,20 +126,44 @@ function clozePairs(record, source, entries, transformations) {
     });
 }
 
+function contextualPairs(record, source, entries, transformations) {
+    const parts = sentenceComposition(record, entries, transformations);
+    return parts.flatMap(
+        ({ reference, target, value, pronunciation }, index) => {
+            if (reference.relation !== "words") return [];
+            const answer =
+                source.target === "reading"
+                    ? /\p{Script=Han}/u.test(value)
+                        ? pronunciation
+                        : null
+                    : reference.transformation && value !== target.label
+                      ? target.label
+                      : null;
+            if (!answer) return [];
+            const marked = parts
+                .map((part, position) =>
+                    position === index ? "【" + part.value + "】" : part.value,
+                )
+                .join("");
+            // The brackets identify the exact authored constituent and its resolved
+            // form, without guessing a reading from another homograph.
+            return [[marked, answer]];
+        },
+    );
+}
+
 function transformationPairs(record, source, transformations) {
-    return (transformations[record.id] ?? [])
-        .filter(
-            (form) =>
-                (transformFamilies.get(form.setId) === source.family ||
-                    (source.family === "verb" &&
-                        transformFamilies
-                            .get(form.setId)
-                            ?.endsWith("-verb"))) &&
-                form.state === source.state &&
-                Array.isArray(form.path) &&
-                form.path.length > 0,
-        )
-        .map((form) => [record.label, form.value]);
+    const forms = (transformations[record.id] ?? []).filter(
+        (form) =>
+            (transformFamilies.get(form.setId) === source.family ||
+                (source.family === "verb" &&
+                    transformFamilies.get(form.setId)?.endsWith("-verb"))) &&
+            (!source.state || form.state === source.state) &&
+            Array.isArray(form.path) &&
+            form.path.length > 0,
+    );
+    if (!source.reverse) return forms.map((form) => [record.label, form.value]);
+    return shuffled(forms).map((form) => [form.value, record.label]);
 }
 
 function candidatePairs(record, source, entries, transformations) {
@@ -134,6 +181,15 @@ function candidatePairs(record, source, entries, transformations) {
                 : readings(record).map((reading) => [record.label, reading]);
         case "cloze":
             return clozePairs(record, source, entries, transformations);
+        case "context":
+            return contextualPairs(record, source, entries, transformations);
+        case "sentence-spelling": {
+            const reading = uniqueText(readings(record));
+            const meaning = uniqueText(englishMeanings(record, entries));
+            return reading && meaning && /\p{Script=Han}/u.test(record.label)
+                ? [[reading + " — " + meaning, record.label]]
+                : [];
+        }
         case "transform":
             return transformationPairs(record, source, transformations);
         default:
@@ -186,7 +242,10 @@ function createGame(definition, candidates, entries, transformations, scope) {
             (scope !== "personal" || record.scope !== "global"),
     );
     if (scope !== "public")
-        records = practiceOrder(records, source.kind === "cloze");
+        records = practiceOrder(
+            records,
+            ["cloze", "context"].includes(source.kind),
+        );
     const candidatesForGame = records.flatMap((record) =>
         candidatePairs(record, source, entries, transformations),
     );

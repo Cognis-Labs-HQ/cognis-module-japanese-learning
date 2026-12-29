@@ -22,6 +22,10 @@ Ein kompatibler Host stellt beim Spielstart autorisierte Bibliothekskarten und a
 
 Spieltitel sowie die Formate für Bibliothek und persönliche Klassenbereiche werden aus den XML-Sprachressourcen des Moduls mit verbindlichem englischem Ersatz aufgelöst.
 
+## Weitere Übungen im Kontext
+
+Ergänze Nomen und Adjektive, lies das markierte Wort im Satz, bestimme seine Wörterbuchform und bilde den geschriebenen Satz aus Kana und seiner hinterlegten englischen Bedeutung. Die Übungen stammen aus zugänglichen Studiokarten. Bei einer transformierten Wortform werden Schreibweise und Aussprache des Hosts verwendet; unvollständige oder widersprüchliche Referenzen werden ausgeschlossen. Fortgeschrittene Verbübungen umfassen höfliche Vergangenheits-, Passiv-, Kausativ- sowie bejahte und verneinte Konditionalformen und die Bestimmung der Wörterbuchform aus einer ausgewählten Konjugation.
+
 ## Commits
 
 - [b2d07cf](https://github.com/Cognis-Labs-HQ/cognis-module-japanese-learning/commit/b2d07cf0b32b87b5431eab93669616f5497de4c9)

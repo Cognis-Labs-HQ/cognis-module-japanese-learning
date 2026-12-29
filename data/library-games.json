@@ -18,7 +18,7 @@
         {
             "id": "vocabulary-recall",
             "titleKey": "module.study.language.ja.games.exercise.vocabulary.recall.title",
-            "modes": ["choice", "match", "tiles"],
+            "modes": ["choice", "match", "tiles", "recall"],
             "tags": ["Japanese", "日本語", "words", "meaning"],
             "source": {
                 "kind": "meaning",
@@ -249,6 +249,146 @@
                 "layer": "words",
                 "family": "adjective",
                 "state": "past"
+            }
+        },
+        {
+            "id": "noun-restoration",
+            "titleKey": "module.study.language.ja.games.exercise.noun.restoration.title",
+            "modes": ["choice", "recall"],
+            "tags": ["Japanese", "日本語", "sentences", "grammar", "words"],
+            "source": {
+                "kind": "cloze",
+                "layer": "sentences",
+                "target": "noun"
+            }
+        },
+        {
+            "id": "adjective-restoration",
+            "titleKey": "module.study.language.ja.games.exercise.adjective.restoration.title",
+            "modes": ["choice", "recall"],
+            "tags": [
+                "Japanese",
+                "日本語",
+                "sentences",
+                "grammar",
+                "adjectives"
+            ],
+            "source": {
+                "kind": "cloze",
+                "layer": "sentences",
+                "target": "adjective"
+            }
+        },
+        {
+            "id": "context-readings",
+            "titleKey": "module.study.language.ja.games.exercise.context.readings.title",
+            "modes": ["choice", "recall", "tiles"],
+            "tags": ["Japanese", "日本語", "sentences", "words", "readings"],
+            "source": {
+                "kind": "context",
+                "layer": "sentences",
+                "target": "reading"
+            }
+        },
+        {
+            "id": "context-dictionary-form",
+            "titleKey": "module.study.language.ja.games.exercise.context.dictionary.form.title",
+            "modes": ["choice", "recall", "tiles"],
+            "tags": [
+                "Japanese",
+                "日本語",
+                "sentences",
+                "grammar",
+                "verbs",
+                "adjectives"
+            ],
+            "source": {
+                "kind": "context",
+                "layer": "sentences",
+                "target": "base"
+            }
+        },
+        {
+            "id": "sentence-spelling",
+            "titleKey": "module.study.language.ja.games.exercise.sentence.spelling.title",
+            "modes": ["choice", "recall", "sequence"],
+            "tags": ["Japanese", "日本語", "sentences", "readings", "words"],
+            "source": {
+                "kind": "sentence-spelling",
+                "layer": "sentences",
+                "sequence": true
+            }
+        },
+        {
+            "id": "verb-polite-past",
+            "titleKey": "module.study.language.ja.games.exercise.verb.polite.past.title",
+            "modes": ["choice", "recall", "tiles", "match"],
+            "tags": ["Japanese", "日本語", "grammar", "verbs"],
+            "source": {
+                "kind": "transform",
+                "layer": "words",
+                "family": "verb",
+                "state": "polite-past"
+            }
+        },
+        {
+            "id": "verb-passive",
+            "titleKey": "module.study.language.ja.games.exercise.verb.passive.title",
+            "modes": ["choice", "recall", "tiles", "match"],
+            "tags": ["Japanese", "日本語", "grammar", "verbs"],
+            "source": {
+                "kind": "transform",
+                "layer": "words",
+                "family": "verb",
+                "state": "passive"
+            }
+        },
+        {
+            "id": "verb-causative",
+            "titleKey": "module.study.language.ja.games.exercise.verb.causative.title",
+            "modes": ["choice", "recall", "tiles", "match"],
+            "tags": ["Japanese", "日本語", "grammar", "verbs"],
+            "source": {
+                "kind": "transform",
+                "layer": "words",
+                "family": "verb",
+                "state": "causative"
+            }
+        },
+        {
+            "id": "verb-conditional",
+            "titleKey": "module.study.language.ja.games.exercise.verb.conditional.title",
+            "modes": ["choice", "recall", "tiles", "match"],
+            "tags": ["Japanese", "日本語", "grammar", "verbs"],
+            "source": {
+                "kind": "transform",
+                "layer": "words",
+                "family": "verb",
+                "state": "conditional"
+            }
+        },
+        {
+            "id": "verb-negative-conditional",
+            "titleKey": "module.study.language.ja.games.exercise.verb.negative.conditional.title",
+            "modes": ["choice", "recall", "tiles", "match"],
+            "tags": ["Japanese", "日本語", "grammar", "verbs"],
+            "source": {
+                "kind": "transform",
+                "layer": "words",
+                "family": "verb",
+                "state": "negative-conditional"
+            }
+        },
+        {
+            "id": "verb-dictionary-form",
+            "titleKey": "module.study.language.ja.games.exercise.verb.dictionary.form.title",
+            "modes": ["choice", "recall", "tiles", "match"],
+            "tags": ["Japanese", "日本語", "grammar", "verbs"],
+            "source": {
+                "kind": "transform",
+                "layer": "words",
+                "family": "verb",
+                "reverse": true
             }
         }
     ]

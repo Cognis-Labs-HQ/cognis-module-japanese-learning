@@ -22,6 +22,8 @@ With Games enabled, open /games and search for **Kanji To Kana**. Select Letter 
 
 On a host with live Library practice, look for **Library:** decks for verb forms such as て形 and ません形, adjective forms, whole-sentence reading, and sentence reconstruction from English using word-order tiles. **My & class:** decks focus on your own cards and cards from accessible classes whenever there are at least two distinct playable pairs. Edits, added cards and changes to classroom access are reflected when starting a new game. If the focused deck has insufficient cards, eligible content can still appear in the broader Library deck. These account-scoped decks are for individual practice, not shared rooms or XP rewards. Choose an exercise with English glosses only when you want to practise using English; cards without an unambiguous authored English meaning are not used for that exercise.
 
+Use noun and adjective restoration, reading the bracketed word in context, recovering its dictionary form, and reconstructing the written sentence from kana plus its authored English meaning. The exercises refresh from accessible Study cards. A transformed word uses the host-resolved spelling and pronunciation; incomplete or contradictory references are excluded. Advanced verb practice includes polite past, passive, causative, affirmative and negative conditional forms, and recovering a dictionary form from a sampled conjugation.
+
 ## Expected Results
 
 Cards retain their authored meanings and complete reading links. Drawing and audio use the matching content; generated transformations are resolved by Cognis.

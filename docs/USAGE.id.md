@@ -22,6 +22,8 @@ Jika Permainan aktif, buka /games dan cari **Kanji ke Kana**. Pilih Bengkel Huru
 
 Pada host yang mendukung latihan pustaka langsung, cari dek **Pustaka:** untuk bentuk verba seperti て形 dan ません形, bentuk adjektiva, bacaan kalimat utuh, dan penyusunan kalimat Jepang dari bahasa Inggris dengan kepingan kata. Dek **Pribadi & kelas:** berfokus pada kartu sendiri dan kartu dari kelas yang dapat diakses ketika tersedia sedikitnya dua pasangan unik yang dapat dimainkan. Suntingan, kartu tambahan, dan perubahan akses kelas tercermin saat memulai permainan baru. Bila kartu untuk dek khusus belum mencukupi, kartu yang memenuhi syarat tetap dapat muncul di dek Pustaka umum. Dek berdasarkan akun ini untuk latihan individu, bukan ruang bersama atau hadiah XP. Pilih latihan bermakna bahasa Inggris jika ingin menggunakan bahasa Inggris sebagai bantuan; kartu tanpa makna bahasa Inggris yang jelas dan ditulis sebelumnya tidak digunakan untuk latihan tersebut.
 
+Lengkapi kata benda dan kata sifat, baca kata dalam kurung pada kalimat, temukan bentuk kamusnya, dan susun kalimat tertulis dari kana serta makna bahasa Inggris yang ditulis pada kartu. Latihan diperbarui dari kartu Studi yang dapat diakses. Bentuk kata yang ditransformasi memakai ejaan dan pelafalan dari host; referensi yang tidak lengkap atau bertentangan dikeluarkan. Latihan verba tingkat lanjut mencakup bentuk lampau sopan, pasif, kausatif, kondisional positif dan negatif, serta menemukan bentuk kamus dari konjugasi yang dipilih.
+
 ## Hasil yang Diharapkan
 
 Kartu mempertahankan makna dan tautan bacaan lengkap yang ditulis penyedia. Gambar serta audio sesuai konten; transformasi yang dihasilkan diresolusikan oleh Cognis.
