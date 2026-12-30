@@ -207,7 +207,7 @@ function shuffled(records) {
 }
 
 // Interleave readable non-global locations before the global pool so a large
-// personal library cannot crowd out an eligible classroom at the pack limit.
+// personal library cannot crowd out an eligible classroom when selecting representatives.
 function practiceOrder(records, randomize) {
     const locations = new Map();
     const global = [];

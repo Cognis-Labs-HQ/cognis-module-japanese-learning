@@ -26,6 +26,10 @@ Judul permainan dan format cakupan pustaka serta pribadi/kelas diselesaikan dari
 
 Lengkapi kata benda dan kata sifat, baca kata dalam kurung pada kalimat, temukan bentuk kamusnya, dan susun kalimat tertulis dari kana serta makna bahasa Inggris yang ditulis pada kartu. Latihan diperbarui dari kartu Studi yang dapat diakses. Bentuk kata yang ditransformasi memakai ejaan dan pelafalan dari host; referensi yang tidak lengkap atau bertentangan dikeluarkan. Latihan verba tingkat lanjut mencakup bentuk lampau sopan, pasif, kausatif, kondisional positif dan negatif, serta menemukan bentuk kamus dari konjugasi yang dipilih.
 
+## Pustaka latihan yang lengkap
+
+Permainan langsung menyertakan setiap pasangan unik yang memenuhi syarat, termasuk pustaka pribadi dan kelas yang besar, tanpa batas hasil yang tidak diminta.
+
 ## Komit
 
 - [b2d07cf](https://github.com/Cognis-Labs-HQ/cognis-module-japanese-learning/commit/b2d07cf0b32b87b5431eab93669616f5497de4c9)

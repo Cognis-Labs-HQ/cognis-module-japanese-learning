@@ -55,7 +55,6 @@ export function distinctPairs(
             continue;
         answers.add(answer);
         selected.push(pair);
-        if (selected.length === 1000) break;
     }
     return selected;
 }

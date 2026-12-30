@@ -26,6 +26,10 @@ Game titles and the Library and personal/class scope formats are resolved from t
 
 Use noun and adjective restoration, reading the bracketed word in context, recovering its dictionary form, and reconstructing the written sentence from kana plus its authored English meaning. The exercises refresh from accessible Study cards. A transformed word uses the host-resolved spelling and pronunciation; incomplete or contradictory references are excluded. Advanced verb practice includes polite past, passive, causative, affirmative and negative conditional forms, and recovering a dictionary form from a sampled conjugation.
 
+## Complete eligible practice libraries
+
+Live games retain every eligible unique pair, including large personal and classroom libraries, without an unrequested result cap.
+
 ## Commits
 
 - [b2d07cf](https://github.com/Cognis-Labs-HQ/cognis-module-japanese-learning/commit/b2d07cf0b32b87b5431eab93669616f5497de4c9)

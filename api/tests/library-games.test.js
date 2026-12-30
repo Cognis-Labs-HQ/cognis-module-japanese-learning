@@ -230,7 +230,7 @@ test("account and class entries receive dedicated learning decks using authorize
             "id",
             "ja",
         ]);
-        assert.ok(game.pairs.length >= 2 && game.pairs.length <= 1000);
+        assert.ok(game.pairs.length >= 2);
         assert.ok(game.modes.length);
         for (const index of [0, 1]) {
             const labels = game.pairs.map((pair) => pair[index]);
@@ -574,14 +574,14 @@ test("flow registration conflicts cannot publish a source that bypasses its stag
     );
 });
 
-test("large personal libraries cannot crowd eligible classroom forms out of the pack", () => {
+test("live provider returns every eligible form across large personal, classroom and global libraries", async () => {
     const { global, personal, classroom } = fixture();
     const extra = Array.from({ length: 1010 }, (_, index) =>
         word(
             "synthetic-" + index,
             "単語" + index + "する",
             "たんごする",
-            "user-definition",
+            "synthetic-definition-" + index,
             "user",
             "lexical:verb",
         ),
@@ -606,19 +606,93 @@ test("large personal libraries cannot crowd eligible classroom forms out of the 
             ]),
         ),
     };
-    const games = gameMap({
-        entries: [...global, ...personal, ...extra, ...classroom, secondClass],
+    const globalVerb = word(
+        "global-verb",
+        "調査する",
+        "ちょうさする",
+        "global-dictionary",
+        "global",
+        "lexical:verb",
+    );
+    transformations[globalVerb.id] = [form("te-form", "調査して")];
+    const definitions = extra.map((record, index) =>
+        definition(
+            "synthetic-definition-" + index,
+            "unique meaning " + index,
+            "user",
+        ),
+    );
+    const content = {
+        entries: [
+            ...global,
+            globalVerb,
+            ...personal,
+            ...extra,
+            ...definitions,
+            ...classroom,
+            secondClass,
+        ],
         transformations,
+    };
+    let source;
+    const ctx = withConfiguration({
+        contributePublicCapability: (name, capability) => {
+            assert.equal(name, "study-language-ja:gameSource");
+            source = capability;
+        },
     });
-    for (const id of ["library-verb-te-form", "library-my-verb-te-form"]) {
-        const pairs = games.get(id).pairs;
-        assert.equal(pairs.length, 1000);
-        assert.deepEqual(pairs.slice(0, 3), [
-            ["復習する", "復習して"],
-            ["予習する", "予習して"],
-            ["読解する", "読解して"],
-        ]);
+    const actor = { accountId: "learner", role: "user" };
+    const remove = registerLibraryGameSource(ctx, {
+        async readPracticeContent(principal, schemaId) {
+            assert.deepEqual(principal, actor);
+            assert.equal(schemaId, "japanese-core");
+            return structuredClone(content);
+        },
+    });
+    for (let index = 0; index < 2; index++) {
+        const { games } = await source.read(actor);
+        for (const id of ["library-verb-te-form", "library-my-verb-te-form"]) {
+            const pairs = games.find((game) => game.id === id).pairs;
+            assert.equal(
+                pairs.length,
+                id.startsWith("library-my-") ? 1013 : 1014,
+            );
+            assert.deepEqual(pairs.slice(0, 3), [
+                ["復習する", "復習して"],
+                ["予習する", "予習して"],
+                ["読解する", "読解して"],
+            ]);
+            const answers = new Map(pairs);
+            for (let position = 0; position < 1010; position++)
+                assert.equal(
+                    answers.get("単語" + position + "する"),
+                    "単語" + position + "して",
+                );
+            assert.equal(
+                answers.has("調査する"),
+                !id.startsWith("library-my-"),
+            );
+            assert.equal(
+                new Set(pairs.map((pair) => pair[1])).size,
+                pairs.length,
+            );
+        }
+        for (const id of [
+            "library-vocabulary-meaning",
+            "library-my-vocabulary-meaning",
+        ]) {
+            const meanings = new Map(
+                games.find((game) => game.id === id).pairs,
+            );
+            for (let position = 0; position < 1010; position++)
+                assert.equal(
+                    meanings.get("単語" + position + "する"),
+                    "unique meaning " + position,
+                );
+        }
+        assert.ok(!JSON.stringify(games).includes("source-private-id"));
     }
+    remove();
 });
 
 test("contextual grammar and orthography use authored constituents, exact host forms and authorized meanings", () => {
