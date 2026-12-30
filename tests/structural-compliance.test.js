@@ -179,19 +179,19 @@ test("source does not use Math.random for generated values", () => {
     assert.deepEqual(violations, []);
 });
 
-test("speech module is offered as an optional dependency", () => {
+test("speech and Games modules are optional UUID dependencies", () => {
     const manifest = JSON.parse(readFileSync(resolve(ROOT, "manifest.json")));
-    assert.deepEqual(manifest.softDependencies, [
-        "2b71bcdf-e29c-408b-8d12-ead6e377c82e",
-    ]);
-    assert.equal(
-        (manifest.hardDependencies ?? []).includes(
-            "2b71bcdf-e29c-408b-8d12-ead6e377c82e",
+    const speech = "2b71bcdf-e29c-408b-8d12-ead6e377c82e";
+    const games = "4adbab5d-209d-4de3-933f-57eb32b129e7";
+    assert.deepEqual(manifest.softDependencies, [speech, games]);
+    for (const dependency of [speech, games]) {
+        assert.ok(!manifest.requires.includes(dependency));
+        assert.ok(!(manifest.hardDependencies ?? []).includes(dependency));
+    }
+    assert.ok(!manifest.requiresCapabilities.includes("speech:synthesis"));
+    assert.ok(
+        !manifest.requiresCapabilities.some((capability) =>
+            capability.startsWith("minigames:"),
         ),
-        false,
-    );
-    assert.equal(
-        manifest.requiresCapabilities.includes("speech:synthesis"),
-        false,
     );
 });

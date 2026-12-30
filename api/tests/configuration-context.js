@@ -23,6 +23,8 @@ export function withConfiguration(ctx = {}) {
                 return () => uiProviders.delete(definition.scriptUrl);
             }),
         getCapability(id) {
+            if (id === "system:contracts")
+                return ctx.contracts ?? { define() {} };
             return id === "db:executor" ? database : ctx.getCapability?.(id);
         },
         registerApiGet: ctx.registerApiGet ?? (() => {}),
@@ -38,6 +40,7 @@ export function withConfiguration(ctx = {}) {
                     return ctx.flow?.extend(id, stage, metadata, handler);
                 const key = `${id}:${stage}`;
                 hooks.set(key, [...(hooks.get(key) ?? []), handler]);
+                return true;
             },
             async run(id, input) {
                 if (!flows.has(id)) throw new Error("unknown_flow");
