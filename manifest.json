@@ -2,7 +2,7 @@
     "id": "study-language-ja",
     "uuid": "e905927f-b133-572a-92ce-2ea8645e5ceb",
     "name": "module.study.language.ja.name",
-    "version": "4.2.5",
+    "version": "4.2.6",
     "class": "extension",
     "coreApiVersion": "v1",
     "capabilities": [
@@ -10925,43 +10925,43 @@
         },
         {
             "path": "docs/TECHNICAL.de.md",
-            "sha256": "57c85c7e6364648194048e0fd437825d18e1e24cdcb6e11b3cf8ea1ecd2c1112"
+            "sha256": "8a50ade03d128ce3bdf71e8b6589842e244e6589cbeedfafcaf3c1b3de49851c"
         },
         {
             "path": "docs/TECHNICAL.en.md",
-            "sha256": "a8a012b5ce9cf335b45832836f3c139f39bcda4562b78faf10e2f900ed772a86"
+            "sha256": "e3332af6060bd7e256ac18b33dfe476e4a8d795bdf47927ff0966fc5b258eb3d"
         },
         {
             "path": "docs/TECHNICAL.id.md",
-            "sha256": "6be1d4f46cf470935f93f57c977abc70c84259d7683998e13854bc62c074b86c"
+            "sha256": "8e982d7fd560a2c512ca1f8e62711dee814fea197477ef9ae92894425d4cba69"
         },
         {
             "path": "docs/TECHNICAL.ja.md",
-            "sha256": "c577b092294a61d1d3770fe8ae1eba23b1e5a18825c7b289b1e88b35aa95ce78"
+            "sha256": "dca14a672fab5178edea1d577521461d6a34a53137a5b864cd9eb78ee46350e1"
         },
         {
             "path": "docs/USAGE.de.md",
-            "sha256": "255a6c8686006adfb43fc134f794cb2547da2c0bca79160c37da9fffa07d3552"
+            "sha256": "ffac484766132830c6fbb935c06d15f9340102b5e8bf4c0fc0b548a83d6a60f4"
         },
         {
             "path": "docs/USAGE.en.md",
-            "sha256": "72d6efce466035ce454964d213ddd0e424e1587697ad3b4aecc0679a6f314118"
+            "sha256": "062453a82dd784e49566d0ea85689660a87d117d9d9304fc52a4ba6e03ffbee4"
         },
         {
             "path": "docs/USAGE.id.md",
-            "sha256": "7b7a697cf303e481a3c96245540203644668f424e91b06542924d140441f345a"
+            "sha256": "454207986a55f51aab9b805092d4e8262b70d5a446293b0742ba80cb925196f0"
         },
         {
             "path": "docs/USAGE.ja.md",
-            "sha256": "a0bded792e996adf672cc867b25ddfe9bba357270087f557cab6814ab842dbeb"
+            "sha256": "db47d0a998bdcde1f771ee00150703d38c16737b18882b109b0a40362ff8da82"
         },
         {
             "path": "package-lock.json",
-            "sha256": "170da6eb370503d26d13084bae960eab2fb2fc59b8d7e055016b47591cb80379"
+            "sha256": "7aafee45a07c85fdc2594388723b14156c5fec0db8f4c760014534af4ee4b239"
         },
         {
             "path": "package.json",
-            "sha256": "d4868022861ea3990bbc924247c34b29d236a9233c4be2f5cb7b27e5ef742542"
+            "sha256": "ec5703ad60fee17dbc772cefdf7d787cf8645c987788f850b17e69e4c4de73af"
         },
         {
             "path": "routes.json",
@@ -11161,7 +11161,7 @@
         },
         {
             "path": "tests/provider-lifecycle.test.js",
-            "sha256": "516281caf6d9a1ccbcba86191344452d3f88055bc1e32fba2a400944257e6f49"
+            "sha256": "2eb566c82ade86a088cd37a494db55be5b6159b6a3c93f9b1e9b7caddc0c2d99"
         },
         {
             "path": "tests/qualities-form-audio.test.js",
@@ -11201,7 +11201,7 @@
         },
         {
             "path": "tests/structural-compliance.test.js",
-            "sha256": "499a3f62a141e273c65d3223dc2f3069ec6d3a7e6a5efba9fd949ea9b08fe18e"
+            "sha256": "a64fc2953178ca79bbaf001194e53d900399a89e2c9c5b7274c26f05375c0fe3"
         },
         {
             "path": "tests/uninstall-configuration.test.js",
@@ -11277,7 +11277,10 @@
         }
     ],
     "privileged": true,
-    "softDependencies": ["2b71bcdf-e29c-408b-8d12-ead6e377c82e"],
+    "softDependencies": [
+        "2b71bcdf-e29c-408b-8d12-ead6e377c82e",
+        "4adbab5d-209d-4de3-933f-57eb32b129e7"
+    ],
     "documentation": {
         "readme": "docs/README.en.md",
         "usage": "docs/USAGE.en.md",

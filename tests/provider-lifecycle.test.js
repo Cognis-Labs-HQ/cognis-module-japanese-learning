@@ -3,7 +3,7 @@ import test from "node:test";
 import { bootstrapModule } from "../bootstrap.js";
 import { withConfiguration } from "../api/tests/configuration-context.js";
 
-test("enable-disable-enable releases every live language contribution while retaining imported data", async () => {
+test("Japanese Study runs independently without a Games consumer and retains its providers across consumer toggles", async () => {
     let ingestions = 0;
     let practiceReads = 0;
     const library = new Map();
@@ -37,6 +37,11 @@ test("enable-disable-enable releases every live language contribution while reta
                                 return register(audio, provider.id, provider);
                             },
                         };
+                    assert.equal(
+                        id,
+                        "study:library:provider",
+                        "Only Study capabilities are required",
+                    );
                     return {
                         async ingestContentPack() {
                             ingestions++;
@@ -60,6 +65,10 @@ test("enable-disable-enable releases every live language contribution while reta
                         },
                     };
                 },
+            },
+            getCapability(id) {
+                assert.equal(id, "elevenlabs-tts:synthesis");
+                return undefined;
             },
             registerCapabilityProvider(definition) {
                 return register(uiProviders, definition.scriptUrl, definition);
@@ -130,13 +139,36 @@ test("enable-disable-enable releases every live language contribution while reta
             read: "function",
         });
         assert.equal(contracts.get(sourceContract).version, 1);
-        assert.equal(practiceReads, cycle);
-        assert.deepEqual(
-            await capability
-                .get(sourceContract)
-                .read({ accountId: "learner", role: "user" }),
-            { games: [] },
-        );
+        assert.equal(practiceReads, cycle * 2);
+        const language = capability.get("study:language:ja");
+        const capturedConsumerSource = capability.get(sourceContract);
+        const gamesConsumer = "minigames:gamePack";
+        assert.equal(capability.has(gamesConsumer), false);
+        assert.ok(language.starterDecks.length > 0);
+
+        // Simulate a separately scoped optional consumer enabling, reading,
+        // disabling and re-enabling, without re-bootstrapping this provider.
+        for (let activation = 0; activation < 2; activation++) {
+            const disableConsumer = register(capability, gamesConsumer, {
+                games: [],
+            });
+            assert.deepEqual(
+                await capability
+                    .get(sourceContract)
+                    .read({ accountId: "learner", role: "user" }),
+                { games: [] },
+            );
+            disableConsumer();
+            assert.equal(capability.has(gamesConsumer), false);
+            assert.equal(capability.get(gameContract).games.length, 10);
+            assert.equal(
+                capability.get(sourceContract),
+                capturedConsumerSource,
+            );
+            assert.equal(capability.get("study:language:ja"), language);
+            assert.equal(audio.size, 1);
+            assert.ok(library.size >= 2);
+        }
         assert.equal(audio.size, 1);
         assert.ok(library.size >= 2);
         assert.equal(routes.size, 3);
@@ -166,5 +198,5 @@ test("enable-disable-enable releases every live language contribution while reta
         );
     }
     assert.equal(ingestions, 2);
-    assert.equal(practiceReads, 2);
+    assert.equal(practiceReads, 4);
 });

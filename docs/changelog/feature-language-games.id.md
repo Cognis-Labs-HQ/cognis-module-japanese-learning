@@ -30,6 +30,10 @@ Lengkapi kata benda dan kata sifat, baca kata dalam kurung pada kalimat, temukan
 
 Permainan langsung menyertakan setiap pasangan unik yang memenuhi syarat, termasuk pustaka pribadi dan kelas yang besar, tanpa batas hasil yang tidak diminta.
 
+## Study bahasa Jepang tetap mandiri
+
+Permainan ditawarkan sebagai dependensi opsional. Modul bahasa Jepang tetap menyediakan konten dan penyedia latihan Study tanpa Permainan; kontrol ruang multipemain dan penerimaan kursi dimiliki oleh Permainan.
+
 ## Komit
 
 - [b2d07cf](https://github.com/Cognis-Labs-HQ/cognis-module-japanese-learning/commit/b2d07cf0b32b87b5431eab93669616f5497de4c9)

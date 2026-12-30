@@ -30,6 +30,10 @@ Ergänze Nomen und Adjektive, lies das markierte Wort im Satz, bestimme seine W�
 
 Dynamische Spiele behalten alle geeigneten eindeutigen Paare, auch aus großen persönlichen und Klassenbibliotheken, ohne unbeauftragte Ergebnisbegrenzung.
 
+## Japanisch unabhängig von Spielen nutzen
+
+Spiele wird als optionale Abhängigkeit angeboten. Japanisch stellt Study-Inhalte und Übungsanbieter auch ohne Spiele bereit; Raumsteuerung und Platzvergabe gehören zum Spiele-Modul.
+
 ## Commits
 
 - [b2d07cf](https://github.com/Cognis-Labs-HQ/cognis-module-japanese-learning/commit/b2d07cf0b32b87b5431eab93669616f5497de4c9)

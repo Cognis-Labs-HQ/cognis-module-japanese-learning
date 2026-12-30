@@ -30,6 +30,10 @@ Use noun and adjective restoration, reading the bracketed word in context, recov
 
 Live games retain every eligible unique pair, including large personal and classroom libraries, without an unrequested result cap.
 
+## Keep Japanese Study independent of Games
+
+Games is offered as an optional dependency. The Japanese module continues to provide Study content and practice providers without Games; the Games module owns multiplayer controls and seat admission.
+
 ## Commits
 
 - [b2d07cf](https://github.com/Cognis-Labs-HQ/cognis-module-japanese-learning/commit/b2d07cf0b32b87b5431eab93669616f5497de4c9)
